@@ -46,7 +46,7 @@
         .game-title { font-size: 1.45rem; color: var(--bright-gold); letter-spacing: 6px; font-weight: bold; text-shadow: 3px 3px 4px #000, 0 0 10px var(--soft-gold); margin: 0; padding-left: 6px; }
         .dynasty-subtag { font-size: 0.72rem; color: #ebd197; letter-spacing: 1px; margin-top: 2px; text-shadow: 1px 1px 2px #000; }
         
-        .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 82px; }
+        .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 78px; }
         .hud-label { font-size: 0.75rem; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; color: #eeddc5; font-weight: bold; text-shadow: 1px 1px 1px #000; }
         
         .hud-icon { width: 16px; height: 16px; background-size: contain; background-repeat: no-repeat; background-position: center; display: inline-block; margin-right: 4px; vertical-align: middle; }
@@ -60,6 +60,39 @@
         .hud-fill { height: 100%; width: 50%; background: linear-gradient(to right, #b91c1c, #eab308, #16a34a); box-shadow: 0 0 4px var(--bright-gold); transition: width 0.6s cubic-bezier(0.1, 0.8, 0.1, 1); }
         .round-tag { background: linear-gradient(to bottom, #a68442 0%, #4a3311 100%); border: 1px solid var(--bright-gold); padding: 5px 10px; font-size: 0.85rem; color: #fff; font-weight: bold; border-radius: 4px; box-shadow: 0 3px 6px rgba(0,0,0,0.5); white-space: nowrap; margin-left: 4px; }
         
+        /* 音效開關按鈕 */
+        .sound-btn {
+            background: linear-gradient(to bottom, #3a2312 0%, #1d1007 100%);
+            border: 1px solid var(--soft-gold);
+            color: var(--bright-gold);
+            padding: 5px 8px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+            margin-left: 4px;
+            transition: filter 0.15s, border-color 0.15s;
+        }
+        .sound-btn:hover { filter: brightness(1.25); border-color: var(--imperial-gold); }
+
+        /* 主畫面右上角浮動音效按鈕 */
+        .title-sound-btn {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            z-index: 1005;
+            background: linear-gradient(to bottom, #3a2312 0%, #1d1007 100%);
+            border: 2px solid var(--soft-gold);
+            color: var(--bright-gold);
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.85);
+        }
+        .title-sound-btn:hover { filter: brightness(1.2); border-color: var(--imperial-gold); }
+
         /* 右上角「退出」按鈕 */
         .exit-btn {
             background: linear-gradient(to bottom, #7f1d1d 0%, #3b0707 100%);
@@ -379,13 +412,14 @@
 
     <div class="game-stage" id="main-stage">
         <!-- 1. 載入／主畫面 -->
-        <div class="loading-screen" id="loading-screen" onclick="event.stopPropagation()">
+        <div class="loading-screen" id="loading-screen" onclick="unlockAudioOnTitle()">
+            <button class="title-sound-btn" id="title-sound-btn" onclick="event.stopPropagation(); toggleSoundMute();">🔊 音效：開</button>
             <div class="loading-title">天命最高 · 聖駕臨朝</div>
             <div class="loading-bar-container" id="bar-hide">
                 <div class="loading-bar-fill" id="load-fill"></div>
             </div>
             <div class="loading-text" id="load-text">內廷總管正在鋪設翡翠御案、召百官上朝... 0%</div>
-            <button class="start-btn" id="start-btn" onclick="openModeSelect()">登基臨朝</button>
+            <button class="start-btn" id="start-btn" onclick="event.stopPropagation(); playClickSfx(); openModeSelect();">登基臨朝</button>
         </div>
 
         <!-- 2. 模式選擇彈窗 -->
@@ -393,13 +427,13 @@
             <div class="modal-header">👑 欽定國祚模式</div>
             <div class="modal-sub">大華立國之初，萬象更新。請陛下擇定本朝治國大略：</div>
             <div class="choice-grid">
-                <div class="choice-box" onclick="startGameWithMode('15years')">
+                <div class="choice-box" onclick="playClickSfx(); startGameWithMode('15years');">
                     <div>
                         <div class="choice-title">📜 史詩模式</div>
                         <div class="choice-desc">太祖親政十五載，勵精圖治、平定四方。在「大華十五年」功成身退之際，依五項總國力定論千古功績。</div>
                     </div>
                 </div>
-                <div class="choice-box" onclick="startGameWithMode('infinite')">
+                <div class="choice-box" onclick="playClickSfx(); startGameWithMode('infinite');">
                     <div>
                         <div class="choice-title">♾️ 無限模式</div>
                         <div class="choice-desc">沒有回合上限！先帝在位滿十五年後，將於太廟欽定皇儲繼位，開啟新紀元並繼承七成國力基業，挑戰百年皇朝！</div>
@@ -426,7 +460,7 @@
                 <div class="urgent-impact-box">
                     <div class="urgent-impact-list" id="urgent-impact-list"></div>
                 </div>
-                <button class="urgent-ack-btn" onclick="acknowledgeUrgentEvent()">知悉 · 繼續臨朝</button>
+                <button class="urgent-ack-btn" onclick="playClickSfx(); acknowledgeUrgentEvent();">知悉 · 繼續臨朝</button>
             </div>
         </div>
 
@@ -438,11 +472,11 @@
                 <div class="report-header" id="report-title">大華元年 · 聖旨下達</div>
                 <div class="report-result-text" id="report-body">交代選項的最終結果...</div>
                 <div class="stat-changes-grid" id="report-stats-box"></div>
-                <button class="next-turn-btn" onclick="confirmReportAndNextTurn()">百官退朝</button>
+                <button class="next-turn-btn" onclick="playClickSfx(); confirmReportAndNextTurn();">百官退朝</button>
             </div>
         </div>
 
-        <!-- 6. 頂部狀態欄（右上角新增「退出」按鈕） -->
+        <!-- 6. 頂部狀態欄（右上角含音效開關與「退出」按鈕） -->
         <div class="top-hud">
             <div class="hud-side" onclick="event.stopPropagation()">
                 <div class="hud-box">
@@ -472,7 +506,8 @@
                     <div class="hud-bar"><div id="b-culture" class="hud-fill"></div></div>
                 </div>
                 <div class="round-tag" id="round-indicator">大華元年</div>
-                <button class="exit-btn" onclick="returnToMainMenu()">退出</button>
+                <button class="sound-btn" id="hud-sound-btn" onclick="toggleSoundMute()" title="切換音樂與音效">🔊</button>
+                <button class="exit-btn" onclick="playClickSfx(); returnToMainMenu();">退出</button>
             </div>
         </div>
 
@@ -486,7 +521,7 @@
                 </div>
 
                 <div class="chronicle-container-left">
-                    <button class="chronicle-anchor" onclick="toggleChronicle(event)">📖 起居注御案</button>
+                    <button class="chronicle-anchor" onclick="playClickSfx(); toggleChronicle(event);">📖 起居注御案</button>
                     <div class="chronicle-popup-panel" id="chronicle-panel" onclick="event.stopPropagation()">
                         <div class="chronicle-title">🖋️ 君王起居注</div>
                         <div class="chronicle-content" id="chronicle-log">
@@ -511,6 +546,220 @@
     <script src="data.js"></script>
 
     <script>
+        /* =====================================================================
+           🎵 音樂與音效管理器（支援外部音檔 + 內建古風 Web Audio 合成保底）
+           ===================================================================== */
+        const SoundManager = (function() {
+            let audioCtx = null;
+            let isMuted = false;
+            let currentScene = "title"; // "title" | "court"
+            let bgmTimer = null;
+            let noteIndex = 0;
+
+            // 嘗試載入外部自訂音檔（若資料夾有放置則優先播放，否則自動使用內建合成旋律）
+            const files = {
+                titleBgm: new Audio("audio/bgm_title.mp3"),
+                courtBgm: new Audio("audio/bgm_court.mp3"),
+                click: new Audio("audio/sfx_click.mp3"),
+                approve: new Audio("audio/sfx_approve.mp3"),
+                urgent: new Audio("audio/sfx_urgent.mp3")
+            };
+            const fileReady = { titleBgm: false, courtBgm: false, click: false, approve: false, urgent: false };
+
+            files.titleBgm.loop = true;
+            files.titleBgm.volume = 0.45;
+            files.courtBgm.loop = true;
+            files.courtBgm.volume = 0.4;
+
+            Object.keys(files).forEach(key => {
+                files[key].addEventListener("canplaythrough", () => { fileReady[key] = true; }, { once: true });
+                files[key].addEventListener("error", () => { fileReady[key] = false; }, { once: true });
+            });
+
+            function ensureCtx() {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === "suspended") {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            }
+
+            // 古風合成單音（模擬古箏／編鐘泛音）
+            function playPluckNote(freq, duration = 0.9, volume = 0.08, type = "triangle") {
+                if (isMuted) return;
+                const ctx = ensureCtx();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            }
+
+            // 中國五聲音階旋律（宮商角徵羽）
+            const TITLE_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25];
+            const COURT_MELODY = [261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 220.00, 261.63];
+
+            function startSynthLoop(scene) {
+                stopSynthLoop();
+                noteIndex = 0;
+                const melody = scene === "title" ? TITLE_MELODY : COURT_MELODY;
+                const tempo = scene === "title" ? 680 : 920;
+                const vol = scene === "title" ? 0.075 : 0.06;
+
+                playPluckNote(melody[0], 1.3, vol, "triangle");
+                noteIndex = 1;
+
+                bgmTimer = setInterval(() => {
+                    if (isMuted || currentScene !== scene) return;
+                    const freq = melody[noteIndex % melody.length];
+                    playPluckNote(freq, 1.35, vol, "triangle");
+                    // 每四拍加一聲低音編鐘襯底
+                    if (noteIndex % 4 === 0) {
+                        playPluckNote(freq * 0.5, 1.8, vol * 0.85, "sine");
+                    }
+                    noteIndex++;
+                }, tempo);
+            }
+
+            function stopSynthLoop() {
+                if (bgmTimer) {
+                    clearInterval(bgmTimer);
+                    bgmTimer = null;
+                }
+            }
+
+            function stopAllBgmFiles() {
+                files.titleBgm.pause();
+                files.courtBgm.pause();
+            }
+
+            function playSceneBgm(scene) {
+                currentScene = scene;
+                stopAllBgmFiles();
+                stopSynthLoop();
+
+                if (isMuted) return;
+                ensureCtx();
+
+                if (scene === "title") {
+                    if (fileReady.titleBgm) {
+                        files.titleBgm.currentTime = 0;
+                        files.titleBgm.play().catch(() => startSynthLoop("title"));
+                    } else {
+                        startSynthLoop("title");
+                    }
+                } else if (scene === "court") {
+                    if (fileReady.courtBgm) {
+                        files.courtBgm.currentTime = 0;
+                        files.courtBgm.play().catch(() => startSynthLoop("court"));
+                    } else {
+                        startSynthLoop("court");
+                    }
+                }
+            }
+
+            function playClick() {
+                if (isMuted) return;
+                ensureCtx();
+                if (fileReady.click) {
+                    const clone = files.click.cloneNode();
+                    clone.volume = 0.6;
+                    clone.play().catch(() => {});
+                    return;
+                }
+                // 清脆玉佩／竹簡提示音
+                playPluckNote(880, 0.14, 0.11, "sine");
+                setTimeout(() => playPluckNote(1174.66, 0.18, 0.08, "triangle"), 45);
+            }
+
+            function playApprove() {
+                if (isMuted) return;
+                ensureCtx();
+                if (fileReady.approve) {
+                    const clone = files.approve.cloneNode();
+                    clone.volume = 0.75;
+                    clone.play().catch(() => {});
+                    return;
+                }
+                // 玉璽蓋章低沉金石重擊音
+                playPluckNote(146.83, 0.35, 0.22, "sawtooth");
+                playPluckNote(523.25, 0.45, 0.14, "triangle");
+            }
+
+            function playUrgent() {
+                if (isMuted) return;
+                ensureCtx();
+                if (fileReady.urgent) {
+                    const clone = files.urgent.cloneNode();
+                    clone.volume = 0.85;
+                    clone.play().catch(() => {});
+                    return;
+                }
+                // 八百里加急戰鼓＋警報號角音效
+                const ctx = ensureCtx();
+                if (!ctx) return;
+                const notes = [220, 207.65, 220, 164.81];
+                notes.forEach((f, idx) => {
+                    setTimeout(() => {
+                        playPluckNote(f, 0.38, 0.2, "sawtooth");
+                        playPluckNote(f * 0.5, 0.42, 0.22, "square");
+                    }, idx * 140);
+                });
+            }
+
+            function toggleMute() {
+                isMuted = !isMuted;
+                const titleBtn = document.getElementById("title-sound-btn");
+                const hudBtn = document.getElementById("hud-sound-btn");
+                if (titleBtn) titleBtn.innerText = isMuted ? "🔇 音效：關" : "🔊 音效：開";
+                if (hudBtn) hudBtn.innerText = isMuted ? "🔇" : "🔊";
+
+                if (isMuted) {
+                    stopAllBgmFiles();
+                    stopSynthLoop();
+                } else {
+                    playSceneBgm(currentScene);
+                    playClick();
+                }
+            }
+
+            return {
+                playSceneBgm,
+                playClick,
+                playApprove,
+                playUrgent,
+                toggleMute,
+                ensureCtx
+            };
+        })();
+
+        let titleBgmStarted = false;
+        function unlockAudioOnTitle() {
+            SoundManager.ensureCtx();
+            if (!titleBgmStarted) {
+                titleBgmStarted = true;
+                SoundManager.playSceneBgm("title");
+            }
+        }
+        function playClickSfx() { SoundManager.playClick(); }
+        function toggleSoundMute() { SoundManager.toggleMute(); }
+
         const DEFAULT_OFFICIALS = {
             civil: { role: "內閣首輔", name: "張居正", bgUrl: "images/card_advisor_avatar_civil.png" },
             military: { role: "大將軍", name: "岳飛", bgUrl: "images/card_advisor_avatar_military.png" },
@@ -627,7 +876,7 @@
         let currentOfficerName = "";
         let usedEvents = [];
         let usedUrgent = [];
-        let urgentScheduledRounds = []; // 儲存本 15 回合週期內排定的隨機事件年份（4~6 次）
+        let urgentScheduledRounds = [];
 
         window.onload = function() {
             let fill = document.getElementById("load-fill"); 
@@ -641,6 +890,8 @@
                         document.getElementById("bar-hide").style.display = "none"; 
                         text.style.display = "none";
                         document.getElementById("start-btn").style.display = "inline-block";
+                        // 嘗試啟動主畫面音樂（若瀏覽器尚未解鎖則於第一次點擊時立即播放）
+                        SoundManager.playSceneBgm("title");
                     }, 300);
                 }
                 fill.style.width = pct + "%"; 
@@ -648,9 +899,8 @@
             }, 100);
         };
 
-        /* 🌟 在 15 回合內隨機排定 4 至 6 次突發事件（保證最少 4 次、不多於 6 次） */
         function scheduleUrgentEventsForEra() {
-            const targetCount = Math.floor(Math.random() * 3) + 4; // 4、5 或 6 次
+            const targetCount = Math.floor(Math.random() * 3) + 4; // 4~6 次
             const candidateRounds = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
             for (let i = candidateRounds.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -660,6 +910,7 @@
         }
 
         function openModeSelect() {
+            unlockAudioOnTitle();
             document.getElementById("loading-screen").style.display = "none";
             document.getElementById("mode-select-modal").classList.add("show");
         }
@@ -668,10 +919,11 @@
             gameMode = mode;
             scheduleUrgentEventsForEra();
             document.getElementById("mode-select-modal").classList.remove("show");
+            // 進入遊戲朝堂：切換為宣政殿背景音樂
+            SoundManager.playSceneBgm("court");
             renderScenario();
         }
 
-        /* 🌟 右上角「退出」按鈕：重置狀態並直接返回主畫面 */
         function returnToMainMenu() {
             closeProposal();
             document.getElementById("turn-report-overlay").classList.remove("show");
@@ -699,6 +951,9 @@
             document.getElementById("load-text").style.display = "none";
             document.getElementById("start-btn").style.display = "inline-block";
             document.getElementById("loading-screen").style.display = "flex";
+
+            // 返回主畫面：切回登入主畫面背景音樂
+            SoundManager.playSceneBgm("title");
         }
 
         function getEraName() {
@@ -791,6 +1046,7 @@
                     <div class="choice-perk" style="white-space: pre-line;">${heir.perkText}</div>
                 `;
                 card.onclick = function() {
+                    SoundManager.playClick();
                     selectHeirAndAscend(heir);
                 };
                 grid.appendChild(card);
@@ -823,18 +1079,16 @@
                 <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; text-align:center; padding:40px; background-color:#0c0805; background-image:url('images/bg_loading_screen.png'); background-size:100% 100%;">
                     <div class="ending-title">${title}</div>
                     <div class="ending-body">${content}</div>
-                    <button class="restart-btn" onclick="location.reload()">重登大寶</button>
+                    <button class="restart-btn" onclick="playClickSfx(); location.reload();">重登大寶</button>
                 </div>
             `;
             return true;
         }
 
-        /* 🌟 嚴格依據預先排定的 4~6 次年份觸發隨機突發事件 */
         function maybeTriggerUrgentEvent() {
             const idx = urgentScheduledRounds.indexOf(round);
             if (idx === -1 || GAME_URGENT.length === 0) return false;
 
-            // 消耗掉本回合排程，確保同一回合不重複觸發且總數嚴格落在 4~6 次
             urgentScheduledRounds.splice(idx, 1);
 
             let chosenUrgent = null;
@@ -876,6 +1130,9 @@
             document.getElementById("urgent-title").innerText = chosenUrgent.title;
             document.getElementById("urgent-desc").innerText = chosenUrgent.desc;
             document.getElementById("urgent-event-modal").classList.add("show");
+
+            // 播放八百里加急突發事件音效
+            SoundManager.playUrgent();
 
             return true;
         }
@@ -931,6 +1188,7 @@
 
                 slot.onclick = function(e) {
                     e.stopPropagation();
+                    SoundManager.playClick();
                     document.querySelectorAll('.advisor-slot').forEach(c => c.classList.remove('selected'));
                     slot.classList.add('selected');
 
@@ -962,6 +1220,9 @@
             document.getElementById("p-submit").onclick = function(e) {
                 e.stopPropagation();
                 if(!selectedEffect) return;
+
+                // 播放「批准」玉璽蓋章音效
+                SoundManager.playApprove();
 
                 const stamp = document.getElementById("seal-stamp");
                 stamp.style.animation = "sealPlunge 0.25s cubic-bezier(0.1, 0.8, 0.1, 1) forwards";
