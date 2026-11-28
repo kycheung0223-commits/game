@@ -13,7 +13,6 @@
             --bright-gold: #fff0a3;
             --imperial-gold: #ffd700; 
             --text-main: #fcf8ee;
-            --jade-green: #2d5a27; 
             --paper-texture: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0), repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 1px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 3px);
         }
         
@@ -63,7 +62,6 @@
         .court-meeting-container { display: flex; width: 100%; height: calc(100% - 95px); position: relative; z-index: 10; }
         .emperor-side { width: 420px; height: 100%; position: relative; padding-right: 10px; }
         
-        /* 🌟【修正 2】加大左右內邊距至 38px，避免文字壓到捲軸兩側邊框 */
         .emperor-requirement-box { 
             position: relative; margin-top: 15px; width: 100%; min-height: 185px; 
             background-image: url('images/bg_scroll_emperor.png'), var(--paper-texture), linear-gradient(to bottom, #fff6d6 0%, #f7e2a3 100%);
@@ -87,7 +85,6 @@
         .req-title { font-size: 1.08rem; font-weight: bold; color: #4a1a05; margin-bottom: 6px; border-bottom: 1px solid rgba(74,26,5,0.25); padding-bottom: 4px; text-align: center; }
         .req-text { font-size: 0.96rem; line-height: 1.55; color: #2e1802; font-weight: bold; text-align: justify; }
         
-        /* 🌟【修正 4】起居注御案按鈕：改為亮金色字體 + 深棕底色，徹底解決與深色地板撞色問題 */
         .chronicle-container-left { position: absolute; bottom: 35px; left: 35px; width: 180px; z-index: 100; }
         .chronicle-anchor { 
             background: linear-gradient(to bottom, #3a2312 0%, #1d1007 100%); 
@@ -109,7 +106,7 @@
         .three-advisors-floor { width: 100%; height: 320px; display: flex; justify-content: space-around; align-items: flex-end; gap: 15px; z-index: 10; padding-bottom: 25px; }
         .advisor-slot { width: 200px; height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
         
-        /* 🌟【修正 3】加大內邊距至 28px 34px 68px 34px，將綠色翡翠框完整收進金框中央，不再遮擋外框 */
+        /* 🌟【圖一修正】徹底移除綠色 card_jade_slot.png 遮擋，讓金框與大臣立繪完美融合 */
         .advisor-card { 
             width: 100%; height: 100%; 
             background-image: url('images/card_advisor_frame_normal.png');
@@ -117,16 +114,17 @@
             background-repeat: no-repeat;
             background-color: transparent;
             border: none; 
-            padding: 28px 34px 68px 34px; 
+            padding: 24px 24px 66px 24px; 
             cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: center; 
             transition: all 0.25s cubic-bezier(0.1, 0.8, 0.2, 1); 
             filter: drop-shadow(0 15px 20px rgba(0,0,0,0.9)); z-index: 15; position: relative; 
         }
         .card-jade-frame { 
             width: 100%; flex: 1; border-radius: 4px; 
-            background-color: #1a2e21; 
-            background-size: cover, 100% 100%; 
-            background-position: center top, center center; 
+            background-color: transparent; 
+            background-size: contain; 
+            background-position: center bottom; 
+            background-repeat: no-repeat;
             position: relative; overflow: hidden; 
         }
         .advisor-slot.selected .advisor-card, .advisor-card:hover { 
@@ -138,54 +136,58 @@
         .label-role { font-size: 0.75rem; color: #c5b49e; text-shadow: 1px 1px 2px #000; }
         .label-name { font-size: 1.05rem; color: var(--bright-gold); font-weight: bold; letter-spacing: 2px; text-shadow: 1px 1px 2px #000; }
         
-        /* 🌟【修正 5】加大奏摺左右內邊距至 85px，避免文字向左凸出捲軸邊緣 */
+        /* 🌟【圖二修正】加大奏摺左右內邊距至 115px，讓所有文字自動折行並完整收進捲軸內 */
         .proposal-scroll-popup { 
-            position: absolute; top: 10px; left: 10px; right: 10px; height: 220px; 
+            position: absolute; top: 10px; left: 10px; right: 10px; height: 225px; 
             background-image: url('images/bg_scroll_proposal.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-color: transparent;
             color: #221100; 
-            padding: 26px 85px 18px 85px; 
+            padding: 28px 115px 18px 115px; 
             display: none; flex-direction: column; justify-content: space-between; z-index: 150; 
             border: none; outline: none;
         }
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
-        .proposal-text { font-style: italic; font-weight: bold; font-size: 1.02rem; line-height: 1.5; color: #2b1704; text-align: justify; }
+        .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; }
         
-        /* 🌟【修正 5】縮小「批准（天子御批）」按鈕字體與字距，使其完整包覆在紅色框內 */
+        /* 🌟【圖三修正】「批准」二字精準置中於紅色按鈕框內 */
         .action-confirm-btn { 
             background-image: url('images/btn_approve_normal.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-color: transparent;
             color: #fff; border: none; 
-            width: 220px; height: 46px; 
-            font-size: 1rem; font-weight: bold; letter-spacing: 2px; padding-left: 2px;
+            width: 180px; height: 44px; 
+            font-size: 1.1rem; font-weight: bold; letter-spacing: 6px; padding-left: 6px;
             cursor: pointer; margin: 4px auto 0; display: block;
             text-shadow: 1px 1px 2px #000;
         }
         .action-confirm-btn:hover { background-image: url('images/btn_approve_hover.png'); filter: brightness(1.1); }
         .action-confirm-btn:active { background-image: url('images/btn_approve_click.png'); }
 
-        .seal-stamp { position: absolute; top: 15px; right: 75px; width: 80px; height: 80px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
+        .seal-stamp { position: absolute; top: 18px; right: 105px; width: 75px; height: 75px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
         
+        /* 🌟【圖四修正】加大退朝報告書內邊距，讓標題與內文完整收進古風回紋邊框內部 */
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
         .report-board { 
-            width: 660px; 
+            width: 680px; height: 480px;
             background-image: url('images/bg_report_board.png'), var(--paper-texture), linear-gradient(to bottom, #fdfaf2 0%, #f5ebd6 100%);
             background-size: 100% 100%;
-            border: 8px double #a68442; padding: 30px; color: #22150c; box-shadow: 0 25px 60px rgba(0,0,0,0.95); text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); 
+            border: none; 
+            padding: 62px 78px 48px 78px; 
+            color: #22150c; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); 
+            display: flex; flex-direction: column; justify-content: space-between;
         }
         .transition-overlay.show .report-board { transform: scale(1); }
-        .report-header { font-size: 1.6rem; font-weight: bold; color: #851c1c; border-bottom: 2px dashed #a68442; padding-bottom: 8px; margin-bottom: 15px; letter-spacing: 4px; }
-        .report-result-text { font-size: 1.15rem; line-height: 1.7; text-align: justify; font-weight: bold; margin-bottom: 25px; color: #332012; text-indent: 2em; }
-        .stat-changes-grid { display: flex; justify-content: space-around; background: rgba(166, 132, 66, 0.1); padding: 12px 5px; border: 1px solid #c9b080; margin-bottom: 25px; flex-wrap: wrap; gap: 10px; }
-        .change-item { font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; gap: 4px; }
+        .report-header { font-size: 1.45rem; font-weight: bold; color: #851c1c; border-bottom: 2px dashed #a68442; padding-bottom: 6px; margin-bottom: 10px; letter-spacing: 3px; }
+        .report-result-text { font-size: 1.05rem; line-height: 1.65; text-align: justify; font-weight: bold; margin-bottom: 15px; color: #332012; text-indent: 2em; }
+        .stat-changes-grid { display: flex; justify-content: space-around; background: rgba(166, 132, 66, 0.12); padding: 8px 5px; border: 1px solid #c9b080; margin-bottom: 15px; flex-wrap: wrap; gap: 8px; }
+        .change-item { font-size: 1.05rem; font-weight: bold; display: flex; align-items: center; gap: 4px; }
         .change-item.plus { color: #b91c1c; } .change-item.minus { color: #16a34a; } 
         
-        .next-turn-btn { background: linear-gradient(to bottom, #851c1c 0%, #450707 100%); color: #fffdf0; border: 2px solid var(--imperial-gold); padding: 10px 45px; font-size: 1.2rem; font-weight: bold; letter-spacing: 6px; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.6); padding-left: 51px; }
+        .next-turn-btn { background: linear-gradient(to bottom, #851c1c 0%, #450707 100%); color: #fffdf0; border: 2px solid var(--imperial-gold); padding: 8px 40px; font-size: 1.15rem; font-weight: bold; letter-spacing: 6px; cursor: pointer; box-shadow: 0 5px 12px rgba(0,0,0,0.6); padding-left: 46px; margin: 0 auto; display: block; }
         .flash-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 400; opacity: 0; pointer-events: none; }
         .flash-overlay.active { opacity: 0.3; transition: opacity 0.04s ease-out; }
         @keyframes scrollOpen { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
@@ -205,7 +207,6 @@
         .loading-bar-fill { width: 0%; height: 100%; background: linear-gradient(to right, #a68442, #ffd700); }
         .loading-text { font-size: 0.95rem; color: var(--soft-gold); font-weight: bold; text-shadow: 1px 1px 2px #000; }
         
-        /* 🌟【修正 1】調整「登基臨朝」字體大小與字距，完整收進金龍按鈕框中央 */
         .start-btn { 
             display: none; 
             background-image: url('images/btn_game_start_normal.png');
@@ -301,7 +302,8 @@
             <div class="advisors-side">
                 <div class="proposal-scroll-popup" id="scroll-popup" onclick="event.stopPropagation()">
                     <div class="proposal-text" id="p-quote">請選擇一位大臣查閱其奏摺策略...</div>
-                    <button class="action-confirm-btn" id="p-submit">批准（天子御批）</button>
+                    <!-- 🌟【圖三修正】改為「批准」二字 -->
+                    <button class="action-confirm-btn" id="p-submit">批准</button>
                     <div class="seal-stamp" id="seal-stamp">御批</div>
                 </div>
 
@@ -450,7 +452,7 @@
                 slot.className = "advisor-slot";
                 slot.innerHTML = `
                     <div class="advisor-card">
-                        <div class="card-jade-frame" style="background-image: url('${config.bgUrl}'), url('images/card_jade_slot.png');"></div>
+                        <div class="card-jade-frame" style="background-image: url('${config.bgUrl}');"></div>
                         <div class="advisor-label">
                             <div class="label-role">${config.role}</div>
                             <div class="label-name">${config.name}</div>
