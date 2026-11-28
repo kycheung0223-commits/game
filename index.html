@@ -106,7 +106,6 @@
         .three-advisors-floor { width: 100%; height: 320px; display: flex; justify-content: space-around; align-items: flex-end; gap: 15px; z-index: 10; padding-bottom: 25px; }
         .advisor-slot { width: 200px; height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
         
-        /* 🌟【圖一修正】徹底移除綠色 card_jade_slot.png 遮擋，讓金框與大臣立繪完美融合 */
         .advisor-card { 
             width: 100%; height: 100%; 
             background-image: url('images/card_advisor_frame_normal.png');
@@ -136,7 +135,6 @@
         .label-role { font-size: 0.75rem; color: #c5b49e; text-shadow: 1px 1px 2px #000; }
         .label-name { font-size: 1.05rem; color: var(--bright-gold); font-weight: bold; letter-spacing: 2px; text-shadow: 1px 1px 2px #000; }
         
-        /* 🌟【圖二修正】加大奏摺左右內邊距至 115px，讓所有文字自動折行並完整收進捲軸內 */
         .proposal-scroll-popup { 
             position: absolute; top: 10px; left: 10px; right: 10px; height: 225px; 
             background-image: url('images/bg_scroll_proposal.png');
@@ -151,7 +149,6 @@
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
         .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; }
         
-        /* 🌟【圖三修正】「批准」二字精準置中於紅色按鈕框內 */
         .action-confirm-btn { 
             background-image: url('images/btn_approve_normal.png');
             background-size: 100% 100%;
@@ -168,15 +165,17 @@
 
         .seal-stamp { position: absolute; top: 18px; right: 105px; width: 75px; height: 75px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
         
-        /* 🌟【圖四修正】加大退朝報告書內邊距，讓標題與內文完整收進古風回紋邊框內部 */
+        /* 🌟 已移除白色漸層墊底，背景全透明且標題完整置於回紋邊框內 */
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
         .report-board { 
             width: 680px; height: 480px;
-            background-image: url('images/bg_report_board.png'), var(--paper-texture), linear-gradient(to bottom, #fdfaf2 0%, #f5ebd6 100%);
+            background-image: url('images/bg_report_board.png');
+            background-color: transparent;
             background-size: 100% 100%;
+            background-repeat: no-repeat;
             border: none; 
-            padding: 62px 78px 48px 78px; 
+            padding: 82px 78px 48px 78px; 
             color: #22150c; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); 
             display: flex; flex-direction: column; justify-content: space-between;
         }
@@ -302,7 +301,6 @@
             <div class="advisors-side">
                 <div class="proposal-scroll-popup" id="scroll-popup" onclick="event.stopPropagation()">
                     <div class="proposal-text" id="p-quote">請選擇一位大臣查閱其奏摺策略...</div>
-                    <!-- 🌟【圖三修正】改為「批准」二字 -->
                     <button class="action-confirm-btn" id="p-submit">批准</button>
                     <div class="seal-stamp" id="seal-stamp">御批</div>
                 </div>
