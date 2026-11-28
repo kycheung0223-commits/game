@@ -103,7 +103,9 @@
         .chronicle-popup-panel { width: 390px; height: 230px; background: var(--paper-texture), rgba(29, 20, 12, 0.98); border: 3px solid var(--soft-gold); outline: 1px solid var(--bright-gold); padding: 15px 20px; box-shadow: 0 20px 40px rgba(0,0,0,1); display: none; flex-direction: column; position: absolute; bottom: 50px; left: 0px; z-index: 110; }
         .chronicle-popup-panel.show { display: flex; animation: flashPop 0.15s ease-out; }
         .chronicle-title { font-size: 1.1rem; font-weight: bold; color: var(--bright-gold); margin-bottom: 8px; border-bottom: 1px solid #4a3116; padding-bottom: 4px; }
-        .chronicle-content { font-size: 0.9rem; line-height: 1.7; color: #e5dec9; overflow-y: auto; flex: 1; text-align: justify; white-space: pre-line; }
+        .chronicle-content { font-size: 0.9rem; line-height: 1.7; color: #e5dec9; overflow-y: auto; flex: 1; text-align: justify; }
+        .chronicle-entry { margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px dashed rgba(166, 132, 66, 0.25); }
+        .chronicle-entry:last-child { border-bottom: none; margin-bottom: 0; }
         
         .advisors-side { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-left: 15px; position: relative; }
         .three-advisors-floor { width: 100%; height: 320px; display: flex; justify-content: space-around; align-items: flex-end; gap: 15px; z-index: 10; padding-bottom: 25px; }
@@ -145,23 +147,25 @@
             background-repeat: no-repeat;
             background-color: transparent;
             color: #221100; 
-            padding: 28px 115px 18px 115px; 
+            padding: 26px 115px 14px 115px; 
             display: none; flex-direction: column; justify-content: space-between; z-index: 150; 
             border: none; outline: none;
         }
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
         .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; overflow-y: auto; }
         
+        /* 🌟 加大「批准」按鈕尺寸（235px × 56px） */
         .action-confirm-btn { 
             background-image: url('images/btn_approve_normal.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-color: transparent;
             color: #fff; border: none; 
-            width: 180px; height: 44px; 
-            font-size: 1.1rem; font-weight: bold; letter-spacing: 6px; padding-left: 6px;
+            width: 235px; height: 56px; 
+            font-size: 1.25rem; font-weight: bold; letter-spacing: 8px; padding-left: 8px;
             cursor: pointer; margin: 4px auto 0; display: block;
             text-shadow: 1px 1px 2px #000;
+            flex-shrink: 0;
         }
         .action-confirm-btn:hover { background-image: url('images/btn_approve_hover.png'); filter: brightness(1.1); }
         .action-confirm-btn:active { background-image: url('images/btn_approve_click.png'); }
@@ -255,18 +259,15 @@
         .urgent-impact-box {
             background: rgba(185, 28, 28, 0.16);
             border: 1px solid rgba(248, 113, 113, 0.5);
-            border-radius: 6px; padding: 10px 14px;
+            border-radius: 6px; padding: 12px 14px;
             margin-bottom: 22px;
-        }
-        .urgent-impact-label {
-            font-size: 0.85rem; color: #fca5a5; margin-bottom: 6px; letter-spacing: 2px; font-weight: bold;
         }
         .urgent-impact-list {
             display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
         }
         .urgent-stat-chip {
             font-size: 1.12rem; font-weight: bold;
-            padding: 3px 10px; border-radius: 4px;
+            padding: 4px 12px; border-radius: 4px;
             background: rgba(0, 0, 0, 0.55);
         }
         .urgent-stat-chip.loss { color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
@@ -395,7 +396,7 @@
             <div class="choice-grid" id="heir-choices-grid"></div>
         </div>
 
-        <!-- 4. 八百里加急 · 突發事件緊急密報（已移除「突發變故 · 不計入本年回合」標籤） -->
+        <!-- 4. 八百里加急 · 突發事件緊急密報（已移除「國力即時變動」字眼） -->
         <div class="urgent-dispatch-overlay" id="urgent-event-modal" onclick="event.stopPropagation()">
             <div class="urgent-dispatch-card">
                 <div class="urgent-badge-row">
@@ -404,7 +405,6 @@
                 <div class="urgent-event-title" id="urgent-title">突發軍情</div>
                 <div class="urgent-event-desc" id="urgent-desc">密報內容...</div>
                 <div class="urgent-impact-box">
-                    <div class="urgent-impact-label">⚡ 國力即時變動</div>
                     <div class="urgent-impact-list" id="urgent-impact-list"></div>
                 </div>
                 <button class="urgent-ack-btn" onclick="acknowledgeUrgentEvent()">知悉 · 繼續臨朝</button>
@@ -469,7 +469,9 @@
                     <button class="chronicle-anchor" onclick="toggleChronicle(event)">📖 起居注御案</button>
                     <div class="chronicle-popup-panel" id="chronicle-panel" onclick="event.stopPropagation()">
                         <div class="chronicle-title">🖋️ 君王起居注</div>
-                        <div class="chronicle-content" id="chronicle-log">《大華起居注》置於御案。此番重構融入了「民心」屬性，水能載舟，亦能覆舟，百姓安居樂業乃帝國長青之本。</div>
+                        <div class="chronicle-content" id="chronicle-log">
+                            <p class="chronicle-entry">《大華起居注》置於御案。此番重構融入了「民心」屬性，水能載舟，亦能覆舟，百姓安居樂業乃帝國長青之本。</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -495,13 +497,14 @@
             censor: { role: "諫議大夫", name: "魏徵", bgUrl: "images/card_advisor_avatar_censor.png" }
         };
 
+        /* 🌟 已移除所有括號內的民心提示字眼 */
         const DEFAULT_REGULAR_EVENTS = [
             {
                 title: "⚔️ 天下初定 · 兵權分配與大軍編制",
                 desc: "天下初定，百萬主力重兵仍握在開國功臣手中。如何收攏地方兵權引發朝堂明爭暗鬥，名臣各執一詞，請點擊大臣查閱奏摺並裁決。",
                 options: [
-                    { type: "military", quote: "【大將軍 岳飛 奏】：萬萬不可自毀長城！北方外夷未軛，此時收權定會動搖軍心。臣請設立大都督府，統一編制天下兵馬，加緊操練！", effects: { politics: -5, economy: -10, popularity: 5, defense: 25, culture: -5 }, summary: "天子准大將軍所奏，設立大都督府總領三軍。九邊守軍將士士氣大振，百姓因邊境安全感到安心（民心微升）。然而軍權過度集中引發文官集團疑慮，大量軍費開支也加重了財政負擔。" },
-                    { type: "civil", quote: "【內閣首輔 張居正 奏】：實施條鞭，清丈田畝！應將各省兵馬復歸文官巡撫節制，削減冗兵，精簡軍費，將資金悉數投入墾荒與水利，方為正道！", effects: { politics: 15, economy: 20, popularity: 10, defense: -15, culture: 10 }, summary: "聖意恩准首輔之策，大舉推行清丈田畝。賦稅歸公，國庫在短時間內迅速充盈。興修水利讓無數農戶免受旱災，萬民歡騰（民心大升）！但因削減冗兵，邊疆防務出現空虛。" },
+                    { type: "military", quote: "【大將軍 岳飛 奏】：萬萬不可自毀長城！北方外夷未軛，此時收權定會動搖軍心。臣請設立大都督府，統一編制天下兵馬，加緊操練！", effects: { politics: -5, economy: -10, popularity: 5, defense: 25, culture: -5 }, summary: "天子准大將軍所奏，設立大都督府總領三軍。九邊守軍將士士氣大振，百姓因邊境安全感到安心。然而軍權過度集中引發文官集團疑慮，大量軍費開支也加重了財政負擔。" },
+                    { type: "civil", quote: "【內閣首輔 張居正 奏】：實施條鞭，清丈田畝！應將各省兵馬復歸文官巡撫節制，削減冗兵，精簡軍費，將資金悉數投入墾荒與水利，方為正道！", effects: { politics: 15, economy: 20, popularity: 10, defense: -15, culture: 10 }, summary: "聖意恩准首輔之策，大舉推行清丈田畝。賦稅歸公，國庫在短時間內迅速充盈。興修水利讓無數農戶免受旱災，萬民歡騰！但因削減冗兵，邊疆防務出現空虛。" },
                     { type: "censor", quote: "【諫議大夫 魏徵 奏】：天子垂拱，依法制軍！臣請依前朝舊制，嚴格執行『兵將分離』之法。調兵權歸兵部，統兵權歸武將，互相牽制，以杜絕擁兵自重之患！", effects: { politics: 20, economy: -5, popularity: 5, defense: 5, culture: 10 }, summary: "天子御批依法制軍，徹底確立了兵部與將領互相牽制的法統，朝堂政治體制更加清明穩固，百姓亦感法治嚴明。然而，複雜的調兵程序在一定程度上降低了軍隊的應變速度。" }
                 ]
             },
@@ -509,8 +512,8 @@
                 title: "💰 國庫空虛 · 流民與荒政處置",
                 desc: "中原大旱，數十萬流民湧向京師。戶部告急，庫銀不足。若處置不當，恐生民變，諸臣提出截然不同的救災之策。",
                 options: [
-                    { type: "civil", quote: "【內閣首輔 張居正 奏】：以工代賑，興修水利！調集流民疏浚京杭大運河，由國庫出資管飯。既能消弭民間戾氣，又能利在千秋！", effects: { politics: 10, economy: 15, popularity: 20, defense: -5, culture: 5 }, summary: "天子下詔以工代賑，大運河工程全面開工，流民得到安置並能自食其力，民間無不歌頌皇恩浩蕩（民心暴漲）。但國庫短期內支出劇烈，國防軍備預算遭到壓縮。" },
-                    { type: "military", quote: "【大將軍 岳飛 奏】：流民強壯者眾，極易被奸人煽動。臣請簡拔其中青壯年入伍，編入地方廂軍，既可補充兵源，又能就地管制！", effects: { politics: -5, economy: -15, popularity: -10, defense: 25, culture: -5 }, summary: "聖旨下達，數萬流民青壯編入軍隊，帝國軍事力量獲得顯著提升。然而，此舉導致流民家庭骨肉分離，引發民間部分哀怨（民心下降），且冗兵加重財政負擔。" },
+                    { type: "civil", quote: "【內閣首輔 張居正 奏】：以工代賑，興修水利！調集流民疏浚京杭大運河，由國庫出資管飯。既能消弭民間戾氣，又能利在千秋！", effects: { politics: 10, economy: 15, popularity: 20, defense: -5, culture: 5 }, summary: "天子下詔以工代賑，大運河工程全面開工，流民得到安置並能自食其力，民間無不歌頌皇恩浩蕩。但國庫短期內支出劇烈，國防軍備預算遭到壓縮。" },
+                    { type: "military", quote: "【大將軍 岳飛 奏】：流民強壯者眾，極易被奸人煽動。臣請簡拔其中青壯年入伍，編入地方廂軍，既可補充兵源，又能就地管制！", effects: { politics: -5, economy: -15, popularity: -10, defense: 25, culture: -5 }, summary: "聖旨下達，數萬流民青壯編入軍隊，帝國軍事力量獲得顯著提升。然而，此舉導致流民家庭骨肉分離，引發民間部分哀怨，且冗兵加重財政負擔。" },
                     { type: "censor", quote: "【諫議大夫 魏徵 奏】：朝廷不應與民爭利。應下詔勸募江南富商與豪強士紳開倉放糧，朝廷賜予功名匾額以示嘉獎，朝廷不花一分一厘！", effects: { politics: 15, economy: 5, popularity: 15, defense: 0, culture: 15 }, summary: "天子採納諫言，倡導縉紳放糧。江南富商紛紛響應，社會風氣大受讚揚，流民得救，萬民感恩。不過，地方豪強借機擴大了在民間的政治影響力。" }
                 ]
             },
@@ -518,9 +521,9 @@
                 title: "📜 文治昌盛 · 開科取士與思想控制",
                 desc: "適逢三年一度的大比之年，天下學子齊聚京師。關於此次會試的策論題目與錄取方向，朝堂上引發激烈爭論。",
                 options: [
-                    { type: "censor", quote: "【諫議大夫 魏徵 奏】：科舉應以『直言極諫』為本。不考死記硬背的經義，專考治國安邦之策！允許學子針砭時弊，方能為朝廷選拔諍臣！", effects: { politics: 20, economy: -5, popularity: 10, defense: -5, culture: 20 }, summary: "天子下旨改革科舉，一時間天下言路大開，大批有真才實學的寒門文人湧入官場，天下讀書人無不歸心（民心上升）。但言官勢力過大，也導致日常行政效率降低。" },
-                    { type: "civil", quote: "【內閣首輔 張居正 奏】：考場如戰場，規矩不可廢。應推行『八股墨』之法，嚴格限定字數與格式，專考孔孟聖賢之言，如此方能朝野思想統一，便於治理。", effects: { politics: 15, economy: 10, popularity: -10, defense: 0, culture: -15 }, summary: "聖意恩准，八股取士確立。朝廷對思想的控制力達到顛峰，官僚體制高度規格化。然而，讀書人思想流於僵化，民間思想受到禁錮，引發部分士子不滿（民心下降）。" },
-                    { type: "military", quote: "【大將軍 岳飛 奏】：重文輕武乃亡國之兆！臣請於大比之年同時加設『武舉』，考驗弓馬騎射與孫子兵法，文武並重，方能外禦強敵！", effects: { politics: -5, economy: -5, popularity: 15, defense: 25, culture: 10 }, summary: "天子降旨大興武舉，天下尚武之風大盛，許多民間武豪得以報效國家（民心上升）。大批將才被提拔至邊疆，軍隊戰鬥力脫胎換骨。不過也引發了朝堂文武之爭。" }
+                    { type: "censor", quote: "【諫議大夫 魏徵 奏】：科舉應以『直言極諫』為本。不考死記硬背的經義，專考治國安邦之策！允許學子針砭時弊，方能為朝廷選拔諍臣！", effects: { politics: 20, economy: -5, popularity: 10, defense: -5, culture: 20 }, summary: "天子下旨改革科舉，一時間天下言路大開，大批有真才實學的寒門文人湧入官場，天下讀書人無不歸心。但言官勢力過大，也導致日常行政效率降低。" },
+                    { type: "civil", quote: "【內閣首輔 張居正 奏】：考場如戰場，規矩不可廢。應推行『八股墨』之法，嚴格限定字數與格式，專考孔孟聖賢之言，如此方能朝野思想統一，便於治理。", effects: { politics: 15, economy: 10, popularity: -10, defense: 0, culture: -15 }, summary: "聖意恩准，八股取士確立。朝廷對思想的控制力達到顛峰，官僚體制高度規格化。然而，讀書人思想流於僵化，民間思想受到禁錮，引發部分士子不滿。" },
+                    { type: "military", quote: "【大將軍 岳飛 奏】：重文輕武乃亡國之兆！臣請於大比之年同時加設『武舉』，考驗弓馬騎射與孫子兵法，文武並重，方能外禦強敵！", effects: { politics: -5, economy: -5, popularity: 15, defense: 25, culture: 10 }, summary: "天子降旨大興武舉，天下尚武之風大盛，許多民間武豪得以報效國家。大批將才被提拔至邊疆，軍隊戰鬥力脫胎換骨。不過也引發了朝堂文武之爭。" }
                 ]
             }
         ];
@@ -658,6 +661,16 @@
             });
         }
 
+        /* 🌟 統一寫入《君王起居注》的新行段落函數 */
+        function appendChronicleEntry(text) {
+            const logBox = document.getElementById("chronicle-log");
+            const p = document.createElement("p");
+            p.className = "chronicle-entry";
+            p.innerText = text;
+            logBox.appendChild(p);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
         function toggleChronicle(e) { 
             e.stopPropagation(); 
             document.getElementById("chronicle-panel").classList.toggle("show"); 
@@ -739,8 +752,7 @@
             round = 1;
             lastUrgentRound = -1;
 
-            const logBox = document.getElementById("chronicle-log");
-            logBox.innerText += `\n\n==============================\n👑 【新皇登基 · ${getEraName()}元年】\n先帝禪位，欽定「${heir.title}」繼承大統！\n==============================`;
+            appendChronicleEntry(`👑 【新皇登基 · ${getEraName()}元年】先帝禪位，欽定「${heir.title}」繼承大統！`);
 
             renderScenario();
         }
@@ -796,8 +808,7 @@
 
             updateHUD();
 
-            const logBox = document.getElementById("chronicle-log");
-            logBox.innerText += `\n\n⚠️【${getImperialYear(round)} · 突發密報】${chosenUrgent.title}：${chosenUrgent.desc}`;
+            appendChronicleEntry(`⚠️【${getImperialYear(round)} · 突發密報】${chosenUrgent.title}：${chosenUrgent.desc}`);
 
             document.getElementById("urgent-title").innerText = chosenUrgent.title;
             document.getElementById("urgent-desc").innerText = chosenUrgent.desc;
@@ -896,8 +907,7 @@
                 mask.classList.add("active");
                 setTimeout(() => mask.classList.remove("active"), 50);
 
-                const logBox = document.getElementById("chronicle-log");
-                logBox.innerText += `\n\n【${getImperialYear(round)}】准奏${currentOfficerName}之策：${selectedSummary}`;
+                appendChronicleEntry(`【${getImperialYear(round)}】准奏${currentOfficerName}之策：${selectedSummary}`);
 
                 setTimeout(() => {
                     showTurnReport();
