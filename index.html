@@ -63,13 +63,16 @@
         .court-meeting-container { display: flex; width: 100%; height: calc(100% - 95px); position: relative; z-index: 10; }
         .emperor-side { width: 420px; height: 100%; position: relative; padding-right: 10px; }
         
+        /* 🌟 已移去君主捲軸背後的黃色漸層色塊，保持背景全透明 */
         .emperor-requirement-box { 
             position: relative; margin-top: 15px; width: 100%; min-height: 185px; 
-            background-image: url('images/bg_scroll_emperor.png'), var(--paper-texture), linear-gradient(to bottom, #fff6d6 0%, #f7e2a3 100%);
+            background-image: url('images/bg_scroll_emperor.png');
+            background-color: transparent;
             background-size: 100% 100%;
+            background-repeat: no-repeat;
             border: none; outline: none;
             padding: 22px 38px 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 40; 
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.85)); z-index: 40; 
             transition: filter 0.3s ease;
         }
         .emperor-requirement-box.crisis-alert {
@@ -140,7 +143,8 @@
             transform: translateY(-10px); 
         }
         
-        .advisor-label { position: absolute; bottom: 22px; text-align: center; width: 80%; z-index: 30; }
+        /* 🌟 大臣職位及名稱上移至 34px，完全避開下方綠寶石雕花 */
+        .advisor-label { position: absolute; bottom: 34px; text-align: center; width: 80%; z-index: 30; }
         .label-role { font-size: 0.75rem; color: #c5b49e; text-shadow: 1px 1px 2px #000; }
         .label-name { font-size: 1.05rem; color: var(--bright-gold); font-weight: bold; letter-spacing: 2px; text-shadow: 1px 1px 2px #000; }
         
@@ -176,7 +180,6 @@
         
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
-        /* 🌟 頂部內邊距調整至 100px，使「大華元年 · 聖旨下達」完全落入回紋雙線邊框下方 */
         .report-board { 
             width: 680px; height: 480px;
             background-image: url('images/bg_report_board.png');
@@ -257,7 +260,6 @@
         .ending-title { font-size: 2.2rem; font-weight: bold; color: #ffd700; margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
         .ending-body { font-size: 1.3rem; line-height: 1.8; color: #fcf8ee; margin-bottom: 40px; max-width: 650px; text-align: justify; }
         
-        /* 🌟 補齊「重登大寶」按鈕 normal / hover / click 三態金龍按鈕貼圖 */
         .restart-btn { 
             background-image: url('images/btn_game_start_normal.png');
             background-size: 100% 100%;
@@ -287,21 +289,21 @@
             <button class="start-btn" id="start-btn" onclick="openModeSelect()">登基臨朝</button>
         </div>
 
-        <!-- 2. 模式選擇彈窗 -->
+        <!-- 2. 模式選擇彈窗（已更新為十五載） -->
         <div class="modal-overlay" id="mode-select-modal" onclick="event.stopPropagation()">
             <div class="modal-header">👑 欽定國祚模式</div>
             <div class="modal-sub">大華立國之初，萬象更新。請陛下擇定本朝治國大略：</div>
             <div class="choice-grid">
-                <div class="choice-box" onclick="startGameWithMode('20years')">
+                <div class="choice-box" onclick="startGameWithMode('15years')">
                     <div>
                         <div class="choice-title">📜 史詩模式</div>
-                        <div class="choice-desc">太祖親政二十載，勵精圖治、平定四方。在「大華二十年」功成身退之際，依五項總國力定論千古功績。</div>
+                        <div class="choice-desc">太祖親政十五載，勵精圖治、平定四方。在「大華十五年」功成身退之際，依五項總國力定論千古功績。</div>
                     </div>
                 </div>
                 <div class="choice-box" onclick="startGameWithMode('infinite')">
                     <div>
                         <div class="choice-title">♾️ 無限模式</div>
-                        <div class="choice-desc">沒有回合上限！先帝在位滿二十年後，將於太廟欽定皇儲繼位，開啟新紀元並繼承七成國力基業，挑戰百年皇朝！</div>
+                        <div class="choice-desc">沒有回合上限！先帝在位滿十五年後，將於太廟欽定皇儲繼位，開啟新紀元並繼承七成國力基業，挑戰百年皇朝！</div>
                     </div>
                 </div>
             </div>
@@ -310,7 +312,7 @@
         <!-- 3. 無限模式 · 太廟立儲傳位大典 -->
         <div class="modal-overlay" id="heir-select-modal" onclick="event.stopPropagation()">
             <div class="modal-header" id="heir-modal-title">🏛️ 太廟傳位 · 欽定新君</div>
-            <div class="modal-sub" id="heir-modal-sub">先帝在位二十載，功德圓滿。今國祚延續，請從三位皇子中欽定繼承大統之新君：</div>
+            <div class="modal-sub" id="heir-modal-sub">先帝在位十五載，功德圓滿。今國祚延續，請從三位皇子中欽定繼承大統之新君：</div>
             <div class="choice-grid" id="heir-choices-grid"></div>
         </div>
 
@@ -489,7 +491,7 @@
         const GAME_HEIRS = (typeof CUSTOM_HEIRS !== "undefined") ? CUSTOM_HEIRS : DEFAULT_HEIRS;
 
         let stats = { politics: 50, economy: 50, popularity: 50, defense: 50, culture: 50 };
-        let gameMode = "20years";
+        let gameMode = "15years";
         let round = 1;
         let totalYears = 1;
         let generation = 1;
@@ -573,17 +575,18 @@
             
             let total = stats.politics + stats.economy + stats.popularity + stats.defense + stats.culture;
 
-            if (gameMode === "20years" && round > 20) {
+            /* 🌟 回合數已修改為 15 回合 */
+            if (gameMode === "15years" && round > 15) {
                 if (total >= 440) {
-                    return triggerEnding("🏆 萬世明君 · 千古一帝", `萬歲！太祖親政二十載，四海臣服、萬民愛戴！帝國總國力高達（${total}），開創了千古未有之盛世，永垂青史！`);
+                    return triggerEnding("🏆 萬世明君 · 千古一帝", `萬歲！太祖親政十五載，四海臣服、萬民愛戴！帝國總國力高達（${total}），開創了千古未有之盛世，永垂青史！`);
                 } else if (total >= 320) {
-                    return triggerEnding("👑 乾坤底定 · 一代英主", `天子在位二十載，安邦定國、政通人和。最終總國力達（${total}），無愧為一代勤政愛民之明君。`);
+                    return triggerEnding("👑 乾坤底定 · 一代英主", `天子在位十五載，安邦定國、政通人和。最終總國力達（${total}），無愧為一代勤政愛民之明君。`);
                 } else {
-                    return triggerEnding("📜 守成之君 · 功過參半", `天子在位二十載，雖無覆滅之禍，然朝政尚有隱憂。最終總國力達（${total}），靜待後世子孫圖強。`);
+                    return triggerEnding("📜 守成之君 · 功過參半", `天子在位十五載，雖無覆滅之禍，然朝政尚有隱憂。最終總國力達（${total}），靜待後世子孫圖強。`);
                 }
             }
 
-            if (gameMode === "infinite" && round > 20) {
+            if (gameMode === "infinite" && round > 15) {
                 openHeirSelection();
                 return true;
             }
@@ -597,8 +600,8 @@
             const prevEra = getEraName();
             const nextEra = GAME_ERAS[generation % GAME_ERAS.length] || `大華${generation + 1}世`;
 
-            document.getElementById("heir-modal-title").innerText = `🏛️ ${prevEra}二十年 · 太廟傳位大典`;
-            document.getElementById("heir-modal-sub").innerText = `先帝親政二十載功德圓滿，即將禪位傳承大統（下任年號：【${nextEra}】）。新君將繼承先帝七成國力基業，請欽定儲君：`;
+            document.getElementById("heir-modal-title").innerText = `🏛️ ${prevEra}十五年 · 太廟傳位大典`;
+            document.getElementById("heir-modal-sub").innerText = `先帝親政十五載功德圓滿，即將禪位傳承大統（下任年號：【${nextEra}】）。新君將繼承先帝七成國力基業，請欽定儲君：`;
             
             grid.innerHTML = "";
             GAME_HEIRS.forEach(heir => {
