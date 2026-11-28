@@ -72,7 +72,6 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 40; 
             transition: filter 0.3s ease;
         }
-        /* 突發危機事件視覺強化 */
         .emperor-requirement-box.crisis-alert {
             filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.85));
         }
@@ -177,6 +176,7 @@
         
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
+        /* 🌟 頂部內邊距調整至 100px，使「大華元年 · 聖旨下達」完全落入回紋雙線邊框下方 */
         .report-board { 
             width: 680px; height: 480px;
             background-image: url('images/bg_report_board.png');
@@ -184,7 +184,7 @@
             background-size: 100% 100%;
             background-repeat: no-repeat;
             border: none; 
-            padding: 82px 78px 48px 78px; 
+            padding: 100px 78px 48px 78px; 
             color: #22150c; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); 
             display: flex; flex-direction: column; justify-content: space-between;
         }
@@ -231,7 +231,6 @@
         .start-btn:hover { background-image: url('images/btn_game_start_hover.png'); transform: scale(1.03); transition: transform 0.15s; }
         .start-btn:active { background-image: url('images/btn_game_start_click.png'); transform: scale(0.98); }
 
-        /* 🌟 模式選擇與太廟立儲傳位彈窗（沿用既有古風金邊視覺規範） */
         .modal-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(8, 4, 2, 0.92); z-index: 800;
@@ -245,19 +244,34 @@
         .choice-box {
             flex: 1; background: linear-gradient(to bottom, #2b1a0e 0%, #140c06 100%);
             border: 2px solid var(--soft-gold); outline: 1px solid #3d2511;
-            border-radius: 8px; padding: 24px 20px; cursor: pointer;
+            border-radius: 8px; padding: 26px 24px; cursor: pointer;
             text-align: center; transition: all 0.2s ease;
             box-shadow: 0 15px 35px rgba(0,0,0,0.9);
             display: flex; flex-direction: column; justify-content: space-between;
         }
         .choice-box:hover { border-color: var(--imperial-gold); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(229, 184, 66, 0.25); }
-        .choice-title { font-size: 1.3rem; font-weight: bold; color: var(--imperial-gold); margin-bottom: 10px; border-bottom: 1px solid rgba(166, 132, 66, 0.35); padding-bottom: 8px; }
-        .choice-desc { font-size: 0.95rem; color: #fcf8ee; line-height: 1.6; text-align: justify; margin-bottom: 15px; }
-        .choice-perk { font-size: 0.88rem; color: #ebd197; background: rgba(166, 132, 66, 0.15); padding: 8px; border-radius: 4px; border: 1px dashed var(--soft-gold); }
+        .choice-title { font-size: 1.35rem; font-weight: bold; color: var(--imperial-gold); margin-bottom: 12px; border-bottom: 1px solid rgba(166, 132, 66, 0.35); padding-bottom: 8px; }
+        .choice-desc { font-size: 0.98rem; color: #fcf8ee; line-height: 1.65; text-align: justify; margin-bottom: 0; }
+        .choice-perk { font-size: 0.88rem; color: #ebd197; background: rgba(166, 132, 66, 0.15); padding: 8px; border-radius: 4px; border: 1px dashed var(--soft-gold); margin-top: 15px; }
 
         .ending-title { font-size: 2.2rem; font-weight: bold; color: #ffd700; margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
         .ending-body { font-size: 1.3rem; line-height: 1.8; color: #fcf8ee; margin-bottom: 40px; max-width: 650px; text-align: justify; }
-        .restart-btn { background: linear-gradient(to bottom, #ebd197 0%, #a68442 100%); color: #100600; border: 2px solid #fff; padding: 12px 50px; font-size: 1.3rem; font-weight: bold; cursor: pointer; letter-spacing: 4px; }
+        
+        /* 🌟 補齊「重登大寶」按鈕 normal / hover / click 三態金龍按鈕貼圖 */
+        .restart-btn { 
+            background-image: url('images/btn_game_start_normal.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-color: transparent;
+            color: #100600; 
+            font-size: 1.25rem; 
+            font-weight: 900; 
+            letter-spacing: 4px; 
+            padding-left: 4px;
+            border: none; width: 340px; height: 95px; cursor: pointer; 
+        }
+        .restart-btn:hover { background-image: url('images/btn_game_start_hover.png'); transform: scale(1.03); transition: transform 0.15s; }
+        .restart-btn:active { background-image: url('images/btn_game_start_click.png'); transform: scale(0.98); }
     </style>
 </head>
 <body onclick="closeProposal()">
@@ -280,17 +294,15 @@
             <div class="choice-grid">
                 <div class="choice-box" onclick="startGameWithMode('20years')">
                     <div>
-                        <div class="choice-title">📜 史詩模式（二十年任期）</div>
+                        <div class="choice-title">📜 史詩模式</div>
                         <div class="choice-desc">太祖親政二十載，勵精圖治、平定四方。在「大華二十年」功成身退之際，依五項總國力定論千古功績。</div>
                     </div>
-                    <div class="choice-perk">目標：勵精圖治 20 年，總國力達 440 分可封「萬世明君」</div>
                 </div>
                 <div class="choice-box" onclick="startGameWithMode('infinite')">
                     <div>
-                        <div class="choice-title">♾️ 無限模式（千秋萬代傳承）</div>
+                        <div class="choice-title">♾️ 無限模式</div>
                         <div class="choice-desc">沒有回合上限！先帝在位滿二十年後，將於太廟欽定皇儲繼位，開啟新紀元並繼承七成國力基業，挑戰百年皇朝！</div>
                     </div>
-                    <div class="choice-perk">特色：每 20 年可欽定三位皇子繼位，獲得專屬治國天賦</div>
                 </div>
             </div>
         </div>
@@ -377,13 +389,9 @@
         </div>
     </div>
 
-    <!-- 🌟 預留外部劇本掛載點（日後補上 data.js 會自動讀取並覆蓋預設資料） -->
     <script src="data.js"></script>
 
     <script>
-        /* =====================================================================
-           預設內建資料庫（當 data.js 尚未建立時自動啟用，確保隨時可正常遊玩）
-           ===================================================================== */
         const DEFAULT_OFFICIALS = {
             civil: { role: "內閣首輔", name: "張居正", bgUrl: "images/card_advisor_avatar_civil.png" },
             military: { role: "大將軍", name: "岳飛", bgUrl: "images/card_advisor_avatar_military.png" },
@@ -474,21 +482,17 @@
             }
         ];
 
-        /* 優先讀取外部 data.js 的資料，若無則使用上方內建預設資料 */
         const GAME_OFFICIALS = (typeof CUSTOM_OFFICIALS !== "undefined") ? CUSTOM_OFFICIALS : DEFAULT_OFFICIALS;
         const GAME_EVENTS = (typeof CUSTOM_EVENTS !== "undefined") ? CUSTOM_EVENTS : DEFAULT_REGULAR_EVENTS;
         const GAME_CRISIS = (typeof CUSTOM_CRISIS_EVENTS !== "undefined") ? CUSTOM_CRISIS_EVENTS : DEFAULT_CRISIS_EVENTS;
         const GAME_ERAS = (typeof CUSTOM_ERA_NAMES !== "undefined") ? CUSTOM_ERA_NAMES : DEFAULT_ERA_NAMES;
         const GAME_HEIRS = (typeof CUSTOM_HEIRS !== "undefined") ? CUSTOM_HEIRS : DEFAULT_HEIRS;
 
-        /* =====================================================================
-           遊戲核心狀態變數
-           ===================================================================== */
         let stats = { politics: 50, economy: 50, popularity: 50, defense: 50, culture: 50 };
-        let gameMode = "20years"; // "20years" 或 "infinite"
-        let round = 1;            // 當前皇帝在位年數 (1 ~ 20)
-        let totalYears = 1;       // 皇朝累計總國祚年數
-        let generation = 1;       // 第幾代皇帝
+        let gameMode = "20years";
+        let round = 1;
+        let totalYears = 1;
+        let generation = 1;
         let currentHeirPassive = { politics: 0, economy: 0, popularity: 0, defense: 0, culture: 0 };
         
         let selectedEffect = null; 
@@ -559,9 +563,6 @@
             document.querySelectorAll('.advisor-slot').forEach(c => c.classList.remove('selected'));
         }
 
-        /* =====================================================================
-           20 回合 / 無限傳承與覆滅結局判定
-           ===================================================================== */
         function checkGameStatus() {
             const dynastyInfo = gameMode === "infinite" ? `（皇朝歷經 ${generation} 代、國祚共 ${totalYears} 年）` : "";
 
@@ -572,7 +573,6 @@
             
             let total = stats.politics + stats.economy + stats.popularity + stats.defense + stats.culture;
 
-            // 史詩模式（20 年任期制）
             if (gameMode === "20years" && round > 20) {
                 if (total >= 440) {
                     return triggerEnding("🏆 萬世明君 · 千古一帝", `萬歲！太祖親政二十載，四海臣服、萬民愛戴！帝國總國力高達（${total}），開創了千古未有之盛世，永垂青史！`);
@@ -583,7 +583,6 @@
                 }
             }
 
-            // 無限模式（每在位滿 20 年，觸發太廟立儲傳位大典）
             if (gameMode === "infinite" && round > 20) {
                 openHeirSelection();
                 return true;
@@ -592,9 +591,6 @@
             return false;
         }
 
-        /* =====================================================================
-           無限模式專屬：太廟立儲傳位大典
-           ===================================================================== */
         function openHeirSelection() {
             const modal = document.getElementById("heir-select-modal");
             const grid = document.getElementById("heir-choices-grid");
@@ -627,7 +623,6 @@
         function selectHeirAndAscend(heir) {
             document.getElementById("heir-select-modal").classList.remove("show");
             
-            // 繼承先帝 70% 國力基業（向 50 適度回歸），並加上新君繼位初始加成
             ["politics", "economy", "popularity", "defense", "culture"].forEach(s => {
                 let inherited = Math.round(50 + (stats[s] - 50) * 0.7);
                 stats[s] = Math.min(100, Math.max(10, inherited + (heir.initBonus[s] || 0)));
@@ -655,17 +650,12 @@
             return true;
         }
 
-        /* =====================================================================
-           事件抽取系統（包含常規事件 + 突發天災與外族入侵）
-           ===================================================================== */
         function pickNextEvent() {
-            // 1. 優先檢查數值低谷觸發的緊急危機（例如國防 < 25 觸發外族入侵）
             if (stats.defense < 25 && GAME_CRISIS.length > 0 && Math.random() < 0.65) {
                 const defCrisis = GAME_CRISIS.find(c => c.triggerType === "defense_low");
                 if (defCrisis) return defCrisis;
             }
 
-            // 2. 每逢第 5、10、15、20 年，或 25% 隨機機率觸發突發危機事件
             const isCrisisTurn = (round > 1 && round % 5 === 0) || (round > 2 && Math.random() < 0.25);
             if (isCrisisTurn && GAME_CRISIS.length > 0) {
                 if (usedCrisis.length === GAME_CRISIS.length) usedCrisis = [];
@@ -676,7 +666,6 @@
                 return GAME_CRISIS[realIdx];
             }
 
-            // 3. 抽取常規朝政事件
             if (usedEvents.length === GAME_EVENTS.length) usedEvents = [];
             let availableEvents = GAME_EVENTS.filter((_, idx) => !usedEvents.includes(idx));
             let randomIdx = Math.floor(Math.random() * availableEvents.length);
@@ -693,7 +682,6 @@
             const reqBox = document.getElementById("emperor-box");
             const reqTitle = document.getElementById("req-title");
 
-            // 突發事件視覺切換
             if (current.isCrisis) {
                 reqBox.classList.add("crisis-alert");
                 reqTitle.classList.add("crisis-title");
@@ -733,7 +721,6 @@
                     popup.style.display = "flex";
                     popup.classList.add("show");
 
-                    // 計算最終效果（包含無限模式皇子天賦加成）
                     let finalEffects = {};
                     Object.keys(item.effects).forEach(k => {
                         let baseVal = item.effects[k];
