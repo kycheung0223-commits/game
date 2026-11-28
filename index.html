@@ -34,19 +34,19 @@
             background-image: url('images/bg_hud_top.png'), linear-gradient(to bottom, rgba(45, 29, 18, 0.98) 0%, rgba(21, 13, 6, 0.98) 100%);
             background-size: 100% 100%;
             border: 2px solid var(--soft-gold); border-top: none; 
-            padding: 8px 20px; 
+            padding: 8px 16px; 
             display: flex; justify-content: space-between; align-items: center; 
             margin: 0 auto 10px; width: 96%; 
             position: relative; z-index: 500; 
             box-shadow: 0 10px 25px rgba(0,0,0,0.9); 
             border-radius: 0 0 12px 12px; 
         }
-        .hud-side { display: flex; gap: 10px; flex: 1; align-items: center; }
-        .hud-center { text-align: center; width: 150px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .game-title { font-size: 1.5rem; color: var(--bright-gold); letter-spacing: 8px; font-weight: bold; text-shadow: 3px 3px 4px #000, 0 0 10px var(--soft-gold); margin: 0; padding-left: 8px; }
+        .hud-side { display: flex; gap: 8px; flex: 1; align-items: center; }
+        .hud-center { text-align: center; width: 140px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .game-title { font-size: 1.45rem; color: var(--bright-gold); letter-spacing: 6px; font-weight: bold; text-shadow: 3px 3px 4px #000, 0 0 10px var(--soft-gold); margin: 0; padding-left: 6px; }
         .dynasty-subtag { font-size: 0.72rem; color: #ebd197; letter-spacing: 1px; margin-top: 2px; text-shadow: 1px 1px 2px #000; }
         
-        .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 90px; }
+        .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 82px; }
         .hud-label { font-size: 0.75rem; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; color: #eeddc5; font-weight: bold; text-shadow: 1px 1px 1px #000; }
         
         .hud-icon { width: 16px; height: 16px; background-size: contain; background-repeat: no-repeat; background-position: center; display: inline-block; margin-right: 4px; vertical-align: middle; }
@@ -58,8 +58,28 @@
 
         .hud-bar { background: #2a180d; height: 8px; border: 1px solid #5c3a1a; border-radius: 4px; overflow: hidden; position: relative; }
         .hud-fill { height: 100%; width: 50%; background: linear-gradient(to right, #b91c1c, #eab308, #16a34a); box-shadow: 0 0 4px var(--bright-gold); transition: width 0.6s cubic-bezier(0.1, 0.8, 0.1, 1); }
-        .round-tag { background: linear-gradient(to bottom, #a68442 0%, #4a3311 100%); border: 1px solid var(--bright-gold); padding: 5px 12px; font-size: 0.85rem; color: #fff; font-weight: bold; border-radius: 4px; box-shadow: 0 3px 6px rgba(0,0,0,0.5); white-space: nowrap; margin-left: 10px; }
+        .round-tag { background: linear-gradient(to bottom, #a68442 0%, #4a3311 100%); border: 1px solid var(--bright-gold); padding: 5px 10px; font-size: 0.85rem; color: #fff; font-weight: bold; border-radius: 4px; box-shadow: 0 3px 6px rgba(0,0,0,0.5); white-space: nowrap; margin-left: 4px; }
         
+        /* 右上角「退出」按鈕 */
+        .exit-btn {
+            background: linear-gradient(to bottom, #7f1d1d 0%, #3b0707 100%);
+            border: 1px solid var(--soft-gold);
+            color: var(--bright-gold);
+            padding: 5px 10px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding-left: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+            white-space: nowrap;
+            margin-left: 4px;
+            transition: filter 0.15s, border-color 0.15s;
+        }
+        .exit-btn:hover { filter: brightness(1.25); border-color: var(--imperial-gold); }
+        .exit-btn:active { transform: scale(0.96); }
+
         .court-meeting-container { display: flex; width: 100%; height: calc(100% - 95px); position: relative; z-index: 10; }
         .emperor-side { width: 420px; height: 100%; position: relative; padding-right: 10px; }
         
@@ -154,7 +174,6 @@
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
         .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; overflow-y: auto; }
         
-        /* 🌟 加大「批准」按鈕尺寸（235px × 56px） */
         .action-confirm-btn { 
             background-image: url('images/btn_approve_normal.png');
             background-size: 100% 100%;
@@ -359,7 +378,7 @@
 <body onclick="closeProposal()">
 
     <div class="game-stage" id="main-stage">
-        <!-- 1. 載入畫面 -->
+        <!-- 1. 載入／主畫面 -->
         <div class="loading-screen" id="loading-screen" onclick="event.stopPropagation()">
             <div class="loading-title">天命最高 · 聖駕臨朝</div>
             <div class="loading-bar-container" id="bar-hide">
@@ -396,7 +415,7 @@
             <div class="choice-grid" id="heir-choices-grid"></div>
         </div>
 
-        <!-- 4. 八百里加急 · 突發事件緊急密報（已移除「國力即時變動」字眼） -->
+        <!-- 4. 八百里加急 · 突發事件緊急密報 -->
         <div class="urgent-dispatch-overlay" id="urgent-event-modal" onclick="event.stopPropagation()">
             <div class="urgent-dispatch-card">
                 <div class="urgent-badge-row">
@@ -423,7 +442,7 @@
             </div>
         </div>
 
-        <!-- 6. 頂部狀態欄 -->
+        <!-- 6. 頂部狀態欄（右上角新增「退出」按鈕） -->
         <div class="top-hud">
             <div class="hud-side" onclick="event.stopPropagation()">
                 <div class="hud-box">
@@ -453,6 +472,7 @@
                     <div class="hud-bar"><div id="b-culture" class="hud-fill"></div></div>
                 </div>
                 <div class="round-tag" id="round-indicator">大華元年</div>
+                <button class="exit-btn" onclick="returnToMainMenu()">退出</button>
             </div>
         </div>
 
@@ -497,7 +517,6 @@
             censor: { role: "諫議大夫", name: "魏徵", bgUrl: "images/card_advisor_avatar_censor.png" }
         };
 
-        /* 🌟 已移除所有括號內的民心提示字眼 */
         const DEFAULT_REGULAR_EVENTS = [
             {
                 title: "⚔️ 天下初定 · 兵權分配與大軍編制",
@@ -608,7 +627,7 @@
         let currentOfficerName = "";
         let usedEvents = [];
         let usedUrgent = [];
-        let lastUrgentRound = -1;
+        let urgentScheduledRounds = []; // 儲存本 15 回合週期內排定的隨機事件年份（4~6 次）
 
         window.onload = function() {
             let fill = document.getElementById("load-fill"); 
@@ -629,6 +648,17 @@
             }, 100);
         };
 
+        /* 🌟 在 15 回合內隨機排定 4 至 6 次突發事件（保證最少 4 次、不多於 6 次） */
+        function scheduleUrgentEventsForEra() {
+            const targetCount = Math.floor(Math.random() * 3) + 4; // 4、5 或 6 次
+            const candidateRounds = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+            for (let i = candidateRounds.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [candidateRounds[i], candidateRounds[j]] = [candidateRounds[j], candidateRounds[i]];
+            }
+            urgentScheduledRounds = candidateRounds.slice(0, targetCount);
+        }
+
         function openModeSelect() {
             document.getElementById("loading-screen").style.display = "none";
             document.getElementById("mode-select-modal").classList.add("show");
@@ -636,8 +666,39 @@
 
         function startGameWithMode(mode) {
             gameMode = mode;
+            scheduleUrgentEventsForEra();
             document.getElementById("mode-select-modal").classList.remove("show");
             renderScenario();
+        }
+
+        /* 🌟 右上角「退出」按鈕：重置狀態並直接返回主畫面 */
+        function returnToMainMenu() {
+            closeProposal();
+            document.getElementById("turn-report-overlay").classList.remove("show");
+            document.getElementById("urgent-event-modal").classList.remove("show");
+            document.getElementById("heir-select-modal").classList.remove("show");
+            document.getElementById("mode-select-modal").classList.remove("show");
+            document.getElementById("chronicle-panel").classList.remove("show");
+
+            stats = { politics: 50, economy: 50, popularity: 50, defense: 50, culture: 50 };
+            round = 1;
+            totalYears = 1;
+            generation = 1;
+            currentHeirPassive = { politics: 0, economy: 0, popularity: 0, defense: 0, culture: 0 };
+            selectedEffect = null;
+            selectedSummary = "";
+            currentOfficerName = "";
+            usedEvents = [];
+            usedUrgent = [];
+            urgentScheduledRounds = [];
+
+            document.getElementById("chronicle-log").innerHTML = `<p class="chronicle-entry">《大華起居注》置於御案。此番重構融入了「民心」屬性，水能載舟，亦能覆舟，百姓安居樂業乃帝國長青之本。</p>`;
+            updateHUD();
+
+            document.getElementById("bar-hide").style.display = "none";
+            document.getElementById("load-text").style.display = "none";
+            document.getElementById("start-btn").style.display = "inline-block";
+            document.getElementById("loading-screen").style.display = "flex";
         }
 
         function getEraName() {
@@ -661,7 +722,6 @@
             });
         }
 
-        /* 🌟 統一寫入《君王起居注》的新行段落函數 */
         function appendChronicleEntry(text) {
             const logBox = document.getElementById("chronicle-log");
             const p = document.createElement("p");
@@ -750,7 +810,7 @@
             currentHeirPassive = heir.passiveBonus || { politics: 0, economy: 0, popularity: 0, defense: 0, culture: 0 };
             generation++;
             round = 1;
-            lastUrgentRound = -1;
+            scheduleUrgentEventsForEra();
 
             appendChronicleEntry(`👑 【新皇登基 · ${getEraName()}元年】先帝禪位，欽定「${heir.title}」繼承大統！`);
 
@@ -769,18 +829,23 @@
             return true;
         }
 
+        /* 🌟 嚴格依據預先排定的 4~6 次年份觸發隨機突發事件 */
         function maybeTriggerUrgentEvent() {
-            if (round <= 1 || lastUrgentRound === totalYears || GAME_URGENT.length === 0) return false;
+            const idx = urgentScheduledRounds.indexOf(round);
+            if (idx === -1 || GAME_URGENT.length === 0) return false;
+
+            // 消耗掉本回合排程，確保同一回合不重複觸發且總數嚴格落在 4~6 次
+            urgentScheduledRounds.splice(idx, 1);
 
             let chosenUrgent = null;
 
-            if (stats.defense < 25 && Math.random() < 0.6) {
+            if (stats.defense < 25) {
                 chosenUrgent = GAME_URGENT.find(e => e.triggerType === "defense_low") || null;
             }
 
-            if (!chosenUrgent && Math.random() < 0.28) {
+            if (!chosenUrgent) {
                 if (usedUrgent.length === GAME_URGENT.length) usedUrgent = [];
-                let avail = GAME_URGENT.filter((_, idx) => !usedUrgent.includes(idx));
+                let avail = GAME_URGENT.filter((_, i) => !usedUrgent.includes(i));
                 let rIdx = Math.floor(Math.random() * avail.length);
                 let realIdx = GAME_URGENT.indexOf(avail[rIdx]);
                 usedUrgent.push(realIdx);
@@ -788,8 +853,6 @@
             }
 
             if (!chosenUrgent) return false;
-
-            lastUrgentRound = totalYears;
 
             const keyMap = { politics: "🏛️ 政治", economy: "💰 經濟", popularity: "❤️ 民心", defense: "⚔️ 國防", culture: "📜 文化" };
             const impactList = document.getElementById("urgent-impact-list");
