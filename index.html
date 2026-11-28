@@ -196,7 +196,7 @@
         @keyframes flashPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         
         /* =====================================================================
-           🆕 全新組件 UI：八百里加急 · 突發事件緊急密報（不可選擇、不計回合）
+           八百里加急 · 突發事件緊急密報 UI
            ===================================================================== */
         .urgent-dispatch-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -227,7 +227,7 @@
             text-align: center;
         }
         .urgent-badge-row {
-            display: flex; justify-content: center; align-items: center; gap: 10px;
+            display: flex; justify-content: center; align-items: center;
             margin-bottom: 12px;
         }
         .urgent-wax-seal {
@@ -236,12 +236,6 @@
             padding: 4px 14px 4px 17px; border-radius: 20px;
             border: 1px solid #fca5a5;
             box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
-        }
-        .urgent-no-turn-tag {
-            background: rgba(255, 215, 0, 0.14);
-            color: var(--bright-gold);
-            border: 1px dashed var(--soft-gold);
-            font-size: 0.82rem; padding: 3px 10px; border-radius: 4px;
         }
         .urgent-event-title {
             font-size: 1.55rem; font-weight: bold; color: #fca5a5;
@@ -401,12 +395,11 @@
             <div class="choice-grid" id="heir-choices-grid"></div>
         </div>
 
-        <!-- 🆕 4. 全新組件 UI：八百里加急 · 突發事件緊急密報（不可選擇、直接扣減國力、不計回合） -->
+        <!-- 4. 八百里加急 · 突發事件緊急密報（已移除「突發變故 · 不計入本年回合」標籤） -->
         <div class="urgent-dispatch-overlay" id="urgent-event-modal" onclick="event.stopPropagation()">
             <div class="urgent-dispatch-card">
                 <div class="urgent-badge-row">
                     <span class="urgent-wax-seal">🔥 八百里加急 · 突發密報</span>
-                    <span class="urgent-no-turn-tag">突發變故 · 不計入本年回合</span>
                 </div>
                 <div class="urgent-event-title" id="urgent-title">突發軍情</div>
                 <div class="urgent-event-desc" id="urgent-desc">密報內容...</div>
@@ -532,9 +525,6 @@
             }
         ];
 
-        /* =====================================================================
-           🆕 突發隨機事件庫（不可選擇、直接扣減國力、不計回合）
-           ===================================================================== */
         const DEFAULT_URGENT_EVENTS = [
             {
                 triggerType: "defense_low",
@@ -597,7 +587,6 @@
             }
         ];
 
-        /* 優先讀取外部 data.js 的資料，若無則使用上方內建預設資料 */
         const GAME_OFFICIALS = (typeof CUSTOM_OFFICIALS !== "undefined") ? CUSTOM_OFFICIALS : DEFAULT_OFFICIALS;
         const GAME_EVENTS = (typeof CUSTOM_EVENTS !== "undefined") ? CUSTOM_EVENTS : DEFAULT_REGULAR_EVENTS;
         const GAME_URGENT = (typeof CUSTOM_URGENT_EVENTS !== "undefined") ? CUSTOM_URGENT_EVENTS : DEFAULT_URGENT_EVENTS;
@@ -616,7 +605,7 @@
         let currentOfficerName = "";
         let usedEvents = [];
         let usedUrgent = [];
-        let lastUrgentRound = -1; // 防止同一回合重複觸發突發事件
+        let lastUrgentRound = -1;
 
         window.onload = function() {
             let fill = document.getElementById("load-fill"); 
@@ -768,20 +757,15 @@
             return true;
         }
 
-        /* =====================================================================
-           🆕 隨機突發事件檢查與彈窗邏輯（不可選擇、直接扣減國力、不計回合）
-           ===================================================================== */
         function maybeTriggerUrgentEvent() {
             if (round <= 1 || lastUrgentRound === totalYears || GAME_URGENT.length === 0) return false;
 
             let chosenUrgent = null;
 
-            // 條件 1：若國防低於 25，高機率觸發邊關入侵突發事件
             if (stats.defense < 25 && Math.random() < 0.6) {
                 chosenUrgent = GAME_URGENT.find(e => e.triggerType === "defense_low") || null;
             }
 
-            // 條件 2：一般隨機突發機率（約 28% 機率突然彈出）
             if (!chosenUrgent && Math.random() < 0.28) {
                 if (usedUrgent.length === GAME_URGENT.length) usedUrgent = [];
                 let avail = GAME_URGENT.filter((_, idx) => !usedUrgent.includes(idx));
@@ -795,7 +779,6 @@
 
             lastUrgentRound = totalYears;
 
-            // 立刻執行國力扣減／變動並更新頂部 HUD
             const keyMap = { politics: "🏛️ 政治", economy: "💰 經濟", popularity: "❤️ 民心", defense: "⚔️ 國防", culture: "📜 文化" };
             const impactList = document.getElementById("urgent-impact-list");
             impactList.innerHTML = "";
@@ -813,11 +796,9 @@
 
             updateHUD();
 
-            // 寫入《君王起居注》
             const logBox = document.getElementById("chronicle-log");
             logBox.innerText += `\n\n⚠️【${getImperialYear(round)} · 突發密報】${chosenUrgent.title}：${chosenUrgent.desc}`;
 
-            // 顯示全新【八百里加急 · 突發密報】UI
             document.getElementById("urgent-title").innerText = chosenUrgent.title;
             document.getElementById("urgent-desc").innerText = chosenUrgent.desc;
             document.getElementById("urgent-event-modal").classList.add("show");
@@ -827,7 +808,6 @@
 
         function acknowledgeUrgentEvent() {
             document.getElementById("urgent-event-modal").classList.remove("show");
-            // 若突發事件導致某項國力歸零，立刻進入覆滅結局；否則繼續本回合（不消耗回合數）
             if (!checkGameStatus()) {
                 renderRegularCourt();
             }
@@ -846,7 +826,6 @@
             updateHUD();
             if (checkGameStatus()) return;
 
-            // 先檢查是否突然彈出「八百里加急」突發事件（不計入回合數）
             if (maybeTriggerUrgentEvent()) return;
 
             renderRegularCourt();
