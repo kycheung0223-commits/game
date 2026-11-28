@@ -20,7 +20,6 @@
         * { box-sizing: border-box; user-select: none; font-family: "DFKai-SB", "BiauKai", "標楷體", "KaiTi", serif; }
         body { background-color: var(--bg-dark); background-image: radial-gradient(circle at 50% 30%, #2a1b0e 0%, #050302 90%); color: var(--text-main); margin: 0; padding: 0; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
         
-        /* 🌟 保留原版舞台尺寸與外框，並對接您的 bg_court_main.png */
         .game-stage { 
             width: 1150px; height: 680px; 
             background-color: var(--stage-bg);
@@ -31,10 +30,8 @@
             position: relative; overflow: hidden; padding: 20px; z-index: 1; 
         }
         
-        /* 🌟 保留原版 HUD 尺寸與雙重防護（有 bg_hud_top.png 時優先顯示，無圖時保留原版深木漸層） */
         .top-hud { 
             height: 85px; 
-            background: linear-gradient(to bottom, rgba(45, 29, 18, 0.98) 0%, rgba(21, 13, 6, 0.98) 100%); 
             background-image: url('images/bg_hud_top.png'), linear-gradient(to bottom, rgba(45, 29, 18, 0.98) 0%, rgba(21, 13, 6, 0.98) 100%);
             background-size: 100% 100%;
             border: 2px solid var(--soft-gold); border-top: none; 
@@ -52,7 +49,6 @@
         .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 90px; }
         .hud-label { font-size: 0.75rem; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; color: #eeddc5; font-weight: bold; text-shadow: 1px 1px 1px #000; }
         
-        /* 屬性小圖標（對齊您截圖中已成功載入的圖標） */
         .hud-icon { width: 16px; height: 16px; background-size: contain; background-repeat: no-repeat; background-position: center; display: inline-block; margin-right: 4px; vertical-align: middle; }
         .icon-politics { background-image: url('images/icon_hud_politics.png'); }
         .icon-economy { background-image: url('images/icon_hud_economy.png'); }
@@ -67,36 +63,43 @@
         .court-meeting-container { display: flex; width: 100%; height: calc(100% - 95px); position: relative; z-index: 10; }
         .emperor-side { width: 420px; height: 100%; position: relative; padding-right: 10px; }
         
-        /* 🌟 保留原版「天子下旨」宣紙參數與金邊，疊加您的 bg_scroll_emperor.png 防穿幫 */
+        /* 🌟【修正 2】加大左右內邊距至 38px，避免文字壓到捲軸兩側邊框 */
         .emperor-requirement-box { 
-            position: relative; margin-top: 15px; width: 100%; min-height: 170px; 
-            background: var(--paper-texture), linear-gradient(to bottom, #fff6d6 0%, #f7e2a3 100%); 
+            position: relative; margin-top: 15px; width: 100%; min-height: 185px; 
             background-image: url('images/bg_scroll_emperor.png'), var(--paper-texture), linear-gradient(to bottom, #fff6d6 0%, #f7e2a3 100%);
             background-size: 100% 100%;
-            border: 4px solid #b58938; outline: 2px solid #3d2511; 
-            padding: 18px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 40; 
+            border: none; outline: none;
+            padding: 22px 38px 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 40; 
         }
-        .emperor-requirement-box::before { content: "👑 天子下旨"; position: absolute; top: -12px; left: 15px; background: #4a1a05; color: var(--bright-gold); font-size: 0.85rem; padding: 2px 12px; font-weight: bold; border: 1px solid var(--soft-gold); }
         
-        /* 🌟 保留圓形肖像參數，疊加您已成功顯示的雙龍金雕圓框 */
         .emperor-portrait { 
-            width: 110px; height: 110px; 
+            width: 105px; height: 105px; 
             background-color: #24160c;
             background-image: url('images/frame_emperor_portrait.png'), url('images/avatar_emperor_default.png'); 
             background-size: 100% 100%, 88% 88%; 
             background-position: center, center; 
             background-repeat: no-repeat, no-repeat;
             border-radius: 50%; 
-            margin: 0 auto 10px; display: block; z-index: 45; position: relative; 
+            margin: -5px auto 8px; display: block; z-index: 45; position: relative; 
         }
         
-        .req-title { font-size: 1.15rem; font-weight: bold; color: #4a1a05; margin-bottom: 8px; border-bottom: 1px solid rgba(74,26,5,0.2); padding-bottom: 4px; text-align: center; }
-        .req-text { font-size: 1.05rem; line-height: 1.6; color: #2e1802; font-weight: bold; text-align: justify; }
+        .req-title { font-size: 1.08rem; font-weight: bold; color: #4a1a05; margin-bottom: 6px; border-bottom: 1px solid rgba(74,26,5,0.25); padding-bottom: 4px; text-align: center; }
+        .req-text { font-size: 0.96rem; line-height: 1.55; color: #2e1802; font-weight: bold; text-align: justify; }
         
-        /* 🌟 保留原版「起居注御案」按鈕參數，避免失去圖片時變透明 */
+        /* 🌟【修正 4】起居注御案按鈕：改為亮金色字體 + 深棕底色，徹底解決與深色地板撞色問題 */
         .chronicle-container-left { position: absolute; bottom: 35px; left: 35px; width: 180px; z-index: 100; }
-        .chronicle-anchor { background: linear-gradient(to bottom, #ebd197 0%, #a68442 100%); color: #1f1105; padding: 8px 12px; font-weight: bold; border: 2px solid #fff; border-radius: 4px; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.7); font-size: 0.9rem; width: 100%; text-align: center; display: block; }
-        .chronicle-anchor:hover { filter: brightness(1.1); }
+        .chronicle-anchor { 
+            background: linear-gradient(to bottom, #3a2312 0%, #1d1007 100%); 
+            color: var(--bright-gold); 
+            padding: 8px 12px; font-weight: bold; 
+            border: 2px solid var(--soft-gold); border-radius: 6px; 
+            cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.9); 
+            font-size: 0.95rem; width: 100%; text-align: center; display: block; 
+            text-shadow: 1px 1px 2px #000;
+        }
+        .chronicle-anchor:hover { filter: brightness(1.2); border-color: var(--imperial-gold); }
+        
         .chronicle-popup-panel { width: 390px; height: 230px; background: var(--paper-texture), rgba(29, 20, 12, 0.98); border: 3px solid var(--soft-gold); outline: 1px solid var(--bright-gold); padding: 15px 20px; box-shadow: 0 20px 40px rgba(0,0,0,1); display: none; flex-direction: column; position: absolute; bottom: 50px; left: 0px; z-index: 110; }
         .chronicle-popup-panel.show { display: flex; animation: flashPop 0.15s ease-out; }
         .chronicle-title { font-size: 1.1rem; font-weight: bold; color: var(--bright-gold); margin-bottom: 8px; border-bottom: 1px solid #4a3116; padding-bottom: 4px; }
@@ -106,7 +109,7 @@
         .three-advisors-floor { width: 100%; height: 320px; display: flex; justify-content: space-around; align-items: flex-end; gap: 15px; z-index: 10; padding-bottom: 25px; }
         .advisor-slot { width: 200px; height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
         
-        /* 🌟 保留 200x260 卡牌尺寸，對接您已成功載入的金雕卡牌框，並留出底部空間給名字 */
+        /* 🌟【修正 3】加大內邊距至 28px 34px 68px 34px，將綠色翡翠框完整收進金框中央，不再遮擋外框 */
         .advisor-card { 
             width: 100%; height: 100%; 
             background-image: url('images/card_advisor_frame_normal.png');
@@ -114,7 +117,7 @@
             background-repeat: no-repeat;
             background-color: transparent;
             border: none; 
-            padding: 18px 18px 62px 18px; 
+            padding: 28px 34px 68px 34px; 
             cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: center; 
             transition: all 0.25s cubic-bezier(0.1, 0.8, 0.2, 1); 
             filter: drop-shadow(0 15px 20px rgba(0,0,0,0.9)); z-index: 15; position: relative; 
@@ -124,43 +127,53 @@
             background-color: #1a2e21; 
             background-size: cover, 100% 100%; 
             background-position: center top, center center; 
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.8); position: relative; overflow: hidden; 
+            position: relative; overflow: hidden; 
         }
         .advisor-slot.selected .advisor-card, .advisor-card:hover { 
             background-image: url('images/card_advisor_frame_hover.png');
             transform: translateY(-10px); 
         }
         
-        /* 🌟 名牌位置往上微調，避開金框底部雕花 */
         .advisor-label { position: absolute; bottom: 22px; text-align: center; width: 80%; z-index: 30; }
         .label-role { font-size: 0.75rem; color: #c5b49e; text-shadow: 1px 1px 2px #000; }
         .label-name { font-size: 1.05rem; color: var(--bright-gold); font-weight: bold; letter-spacing: 2px; text-shadow: 1px 1px 2px #000; }
         
-        /* 🌟 保留原版「大臣奏摺彈窗」尺寸與雙邊捲軸參數，疊加您的 bg_scroll_proposal.png */
+        /* 🌟【修正 5】加大奏摺左右內邊距至 85px，避免文字向左凸出捲軸邊緣 */
         .proposal-scroll-popup { 
-            position: absolute; top: 10px; left: 15px; right: 0; height: 210px; 
-            background: var(--paper-texture), linear-gradient(to bottom, #fffef9 0%, #f7f0dc 100%); 
-            background-image: url('images/bg_scroll_proposal.png'), var(--paper-texture), linear-gradient(to bottom, #fffef9 0%, #f7f0dc 100%);
+            position: absolute; top: 10px; left: 10px; right: 10px; height: 220px; 
+            background-image: url('images/bg_scroll_proposal.png');
             background-size: 100% 100%;
-            color: #221100; padding: 18px 25px; box-shadow: 0 15px 45px rgba(0,0,0,0.9); 
+            background-repeat: no-repeat;
+            background-color: transparent;
+            color: #221100; 
+            padding: 26px 85px 18px 85px; 
             display: none; flex-direction: column; justify-content: space-between; z-index: 150; 
-            border-left: 12px solid #e6dfcb; border-right: 12px solid #e6dfcb; 
-            border-top: 4px solid var(--soft-gold); border-bottom: 4px solid var(--soft-gold); outline: 2px solid #2d1d12; 
+            border: none; outline: none;
         }
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
-        .proposal-text { font-style: italic; font-weight: bold; font-size: 1.1rem; line-height: 1.5; color: #2b1704; text-align: justify; }
+        .proposal-text { font-style: italic; font-weight: bold; font-size: 1.02rem; line-height: 1.5; color: #2b1704; text-align: justify; }
         
-        /* 🌟 保留原版「批准（天子御批）」硃砂紅按鈕參數，防穿幫 */
-        .action-confirm-btn { background: linear-gradient(to bottom, #b91c1c 0%, #6b0707 100%); color: #fff; border: 2px solid var(--imperial-gold); padding: 10px 0; font-size: 1.2rem; font-weight: bold; letter-spacing: 10px; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.5); border-radius: 4px; width: 100%; padding-left: 10px; margin-top: 5px; }
-        .action-confirm-btn:hover { filter: brightness(1.15); }
-        .seal-stamp { position: absolute; top: 5px; right: 25px; width: 80px; height: 80px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
+        /* 🌟【修正 5】縮小「批准（天子御批）」按鈕字體與字距，使其完整包覆在紅色框內 */
+        .action-confirm-btn { 
+            background-image: url('images/btn_approve_normal.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-color: transparent;
+            color: #fff; border: none; 
+            width: 220px; height: 46px; 
+            font-size: 1rem; font-weight: bold; letter-spacing: 2px; padding-left: 2px;
+            cursor: pointer; margin: 4px auto 0; display: block;
+            text-shadow: 1px 1px 2px #000;
+        }
+        .action-confirm-btn:hover { background-image: url('images/btn_approve_hover.png'); filter: brightness(1.1); }
+        .action-confirm-btn:active { background-image: url('images/btn_approve_click.png'); }
+
+        .seal-stamp { position: absolute; top: 15px; right: 75px; width: 80px; height: 80px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
         
-        /* 🌟 保留原版「退朝報告書」參數 */
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
         .report-board { 
             width: 660px; 
-            background: var(--paper-texture), #fdfaf2; 
             background-image: url('images/bg_report_board.png'), var(--paper-texture), linear-gradient(to bottom, #fdfaf2 0%, #f5ebd6 100%);
             background-size: 100% 100%;
             border: 8px double #a68442; padding: 30px; color: #22150c; box-shadow: 0 25px 60px rgba(0,0,0,0.95); text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); 
@@ -179,7 +192,6 @@
         @keyframes sealPlunge { 0% { transform: rotate(-12deg) scale(2); opacity: 0; } 100% { transform: rotate(-12deg) scale(0.7); opacity: 0.8; } }
         @keyframes flashPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         
-        /* 🌟 修正加載畫面：加入實心玄黑底色 (#0c0805) 徹底防止穿透後方畫面 */
         .loading-screen { 
             position: absolute; top:0; left:0; width:100%; height:100%; 
             background-color: #0c0805; 
@@ -193,15 +205,19 @@
         .loading-bar-fill { width: 0%; height: 100%; background: linear-gradient(to right, #a68442, #ffd700); }
         .loading-text { font-size: 0.95rem; color: var(--soft-gold); font-weight: bold; text-shadow: 1px 1px 2px #000; }
         
-        /* 🌟 對接您已成功顯示的「登基臨朝」金龍按鈕圖片（隱藏重複文字避免疊字） */
+        /* 🌟【修正 1】調整「登基臨朝」字體大小與字距，完整收進金龍按鈕框中央 */
         .start-btn { 
             display: none; 
             background-image: url('images/btn_game_start_normal.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
             background-color: transparent;
-            color: transparent; /* 圖片本身已帶「登基臨朝」四字，隱藏網頁文字防止重疊 */
-            border: none; width: 350px; height: 100px; cursor: pointer; 
+            color: #100600; 
+            font-size: 1.25rem; 
+            font-weight: 900; 
+            letter-spacing: 4px; 
+            padding-left: 4px;
+            border: none; width: 340px; height: 95px; cursor: pointer; 
         }
         .start-btn:hover { background-image: url('images/btn_game_start_hover.png'); transform: scale(1.03); transition: transform 0.15s; }
         .start-btn:active { background-image: url('images/btn_game_start_click.png'); transform: scale(0.98); }
