@@ -42,8 +42,9 @@
             border-radius: 0 0 12px 12px; 
         }
         .hud-side { display: flex; gap: 10px; flex: 1; align-items: center; }
-        .hud-center { text-align: center; width: 140px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .game-title { font-size: 1.5rem; color: var(--bright-gold); letter-spacing: 8px; font-weight: bold; text-shadow: 3px 3px 4px #000, 0 0 10px var(--soft-gold); margin: 0; }
+        .hud-center { text-align: center; width: 150px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .game-title { font-size: 1.5rem; color: var(--bright-gold); letter-spacing: 8px; font-weight: bold; text-shadow: 3px 3px 4px #000, 0 0 10px var(--soft-gold); margin: 0; padding-left: 8px; }
+        .dynasty-subtag { font-size: 0.72rem; color: #ebd197; letter-spacing: 1px; margin-top: 2px; text-shadow: 1px 1px 2px #000; }
         
         .hud-box { flex: 1; background: linear-gradient(135deg, #24160c 0%, #120b06 100%); padding: 4px 8px; border: 1px solid var(--soft-gold); border-radius: 6px; box-shadow: inset 0 0 8px rgba(0,0,0,0.8); min-width: 90px; }
         .hud-label { font-size: 0.75rem; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; color: #eeddc5; font-weight: bold; text-shadow: 1px 1px 1px #000; }
@@ -69,6 +70,15 @@
             border: none; outline: none;
             padding: 22px 38px 20px; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 40; 
+            transition: filter 0.3s ease;
+        }
+        /* 突發危機事件視覺強化 */
+        .emperor-requirement-box.crisis-alert {
+            filter: drop-shadow(0 0 14px rgba(220, 38, 38, 0.85));
+        }
+        .req-title.crisis-title {
+            color: #b91c1c;
+            border-bottom: 1px solid rgba(185, 28, 28, 0.45);
         }
         
         .emperor-portrait { 
@@ -147,7 +157,7 @@
             border: none; outline: none;
         }
         .proposal-scroll-popup.show { display: flex; animation: scrollOpen 0.2s ease-out forwards; }
-        .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; }
+        .proposal-text { font-style: italic; font-weight: bold; font-size: 1rem; line-height: 1.5; color: #2b1704; text-align: justify; overflow-y: auto; }
         
         .action-confirm-btn { 
             background-image: url('images/btn_approve_normal.png');
@@ -165,7 +175,6 @@
 
         .seal-stamp { position: absolute; top: 18px; right: 105px; width: 75px; height: 75px; border: 4px double #b91c1c; color: #b91c1c; font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); opacity: 0; pointer-events: none; z-index: 2; }
         
-        /* 🌟 已移除白色漸層墊底，背景全透明且標題完整置於回紋邊框內 */
         .transition-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 4, 2, 0.9); z-index: 600; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease-out; }
         .transition-overlay.show { display: flex; opacity: 1; }
         .report-board { 
@@ -181,7 +190,7 @@
         }
         .transition-overlay.show .report-board { transform: scale(1); }
         .report-header { font-size: 1.45rem; font-weight: bold; color: #851c1c; border-bottom: 2px dashed #a68442; padding-bottom: 6px; margin-bottom: 10px; letter-spacing: 3px; }
-        .report-result-text { font-size: 1.05rem; line-height: 1.65; text-align: justify; font-weight: bold; margin-bottom: 15px; color: #332012; text-indent: 2em; }
+        .report-result-text { font-size: 1.05rem; line-height: 1.65; text-align: justify; font-weight: bold; margin-bottom: 15px; color: #332012; text-indent: 2em; overflow-y: auto; }
         .stat-changes-grid { display: flex; justify-content: space-around; background: rgba(166, 132, 66, 0.12); padding: 8px 5px; border: 1px solid #c9b080; margin-bottom: 15px; flex-wrap: wrap; gap: 8px; }
         .change-item { font-size: 1.05rem; font-weight: bold; display: flex; align-items: center; gap: 4px; }
         .change-item.plus { color: #b91c1c; } .change-item.minus { color: #16a34a; } 
@@ -222,25 +231,80 @@
         .start-btn:hover { background-image: url('images/btn_game_start_hover.png'); transform: scale(1.03); transition: transform 0.15s; }
         .start-btn:active { background-image: url('images/btn_game_start_click.png'); transform: scale(0.98); }
 
+        /* 🌟 模式選擇與太廟立儲傳位彈窗（沿用既有古風金邊視覺規範） */
+        .modal-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8, 4, 2, 0.92); z-index: 800;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            padding: 30px;
+        }
+        .modal-overlay.show { display: flex; animation: flashPop 0.25s ease-out; }
+        .modal-header { font-size: 2rem; font-weight: bold; color: var(--bright-gold); letter-spacing: 6px; text-shadow: 2px 2px 4px #000; margin-bottom: 10px; }
+        .modal-sub { font-size: 1rem; color: #e5dec9; margin-bottom: 30px; text-align: center; max-width: 720px; line-height: 1.6; }
+        .choice-grid { display: flex; gap: 25px; justify-content: center; width: 100%; max-width: 960px; }
+        .choice-box {
+            flex: 1; background: linear-gradient(to bottom, #2b1a0e 0%, #140c06 100%);
+            border: 2px solid var(--soft-gold); outline: 1px solid #3d2511;
+            border-radius: 8px; padding: 24px 20px; cursor: pointer;
+            text-align: center; transition: all 0.2s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .choice-box:hover { border-color: var(--imperial-gold); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(229, 184, 66, 0.25); }
+        .choice-title { font-size: 1.3rem; font-weight: bold; color: var(--imperial-gold); margin-bottom: 10px; border-bottom: 1px solid rgba(166, 132, 66, 0.35); padding-bottom: 8px; }
+        .choice-desc { font-size: 0.95rem; color: #fcf8ee; line-height: 1.6; text-align: justify; margin-bottom: 15px; }
+        .choice-perk { font-size: 0.88rem; color: #ebd197; background: rgba(166, 132, 66, 0.15); padding: 8px; border-radius: 4px; border: 1px dashed var(--soft-gold); }
+
         .ending-title { font-size: 2.2rem; font-weight: bold; color: #ffd700; margin-bottom: 20px; text-shadow: 2px 2px 4px #000; }
-        .ending-body { font-size: 1.3rem; line-height: 1.8; color: #fcf8ee; margin-bottom: 40px; max-width: 600px; text-align: justify; }
+        .ending-body { font-size: 1.3rem; line-height: 1.8; color: #fcf8ee; margin-bottom: 40px; max-width: 650px; text-align: justify; }
         .restart-btn { background: linear-gradient(to bottom, #ebd197 0%, #a68442 100%); color: #100600; border: 2px solid #fff; padding: 12px 50px; font-size: 1.3rem; font-weight: bold; cursor: pointer; letter-spacing: 4px; }
     </style>
 </head>
 <body onclick="closeProposal()">
 
     <div class="game-stage" id="main-stage">
+        <!-- 1. 載入畫面 -->
         <div class="loading-screen" id="loading-screen" onclick="event.stopPropagation()">
             <div class="loading-title">天命最高 · 聖駕臨朝</div>
             <div class="loading-bar-container" id="bar-hide">
                 <div class="loading-bar-fill" id="load-fill"></div>
             </div>
             <div class="loading-text" id="load-text">內廷總管正在鋪設翡翠御案、召百官上朝... 0%</div>
-            <button class="start-btn" id="start-btn" onclick="startGame()">登基臨朝</button>
+            <button class="start-btn" id="start-btn" onclick="openModeSelect()">登基臨朝</button>
+        </div>
+
+        <!-- 2. 模式選擇彈窗 -->
+        <div class="modal-overlay" id="mode-select-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">👑 欽定國祚模式</div>
+            <div class="modal-sub">大華立國之初，萬象更新。請陛下擇定本朝治國大略：</div>
+            <div class="choice-grid">
+                <div class="choice-box" onclick="startGameWithMode('20years')">
+                    <div>
+                        <div class="choice-title">📜 史詩模式（二十年任期）</div>
+                        <div class="choice-desc">太祖親政二十載，勵精圖治、平定四方。在「大華二十年」功成身退之際，依五項總國力定論千古功績。</div>
+                    </div>
+                    <div class="choice-perk">目標：勵精圖治 20 年，總國力達 440 分可封「萬世明君」</div>
+                </div>
+                <div class="choice-box" onclick="startGameWithMode('infinite')">
+                    <div>
+                        <div class="choice-title">♾️ 無限模式（千秋萬代傳承）</div>
+                        <div class="choice-desc">沒有回合上限！先帝在位滿二十年後，將於太廟欽定皇儲繼位，開啟新紀元並繼承七成國力基業，挑戰百年皇朝！</div>
+                    </div>
+                    <div class="choice-perk">特色：每 20 年可欽定三位皇子繼位，獲得專屬治國天賦</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 無限模式 · 太廟立儲傳位大典 -->
+        <div class="modal-overlay" id="heir-select-modal" onclick="event.stopPropagation()">
+            <div class="modal-header" id="heir-modal-title">🏛️ 太廟傳位 · 欽定新君</div>
+            <div class="modal-sub" id="heir-modal-sub">先帝在位二十載，功德圓滿。今國祚延續，請從三位皇子中欽定繼承大統之新君：</div>
+            <div class="choice-grid" id="heir-choices-grid"></div>
         </div>
 
         <div class="flash-overlay" id="flash-mask"></div>
 
+        <!-- 4. 聖旨結果報告書 -->
         <div class="transition-overlay" id="turn-report-overlay" onclick="event.stopPropagation()">
             <div class="report-board">
                 <div class="report-header" id="report-title">大華元年 · 聖旨下達</div>
@@ -250,6 +314,7 @@
             </div>
         </div>
 
+        <!-- 5. 頂部狀態欄 -->
         <div class="top-hud">
             <div class="hud-side" onclick="event.stopPropagation()">
                 <div class="hud-box">
@@ -267,6 +332,7 @@
             </div>
             <div class="hud-center">
                 <div class="game-title">宣政殿</div>
+                <div class="dynasty-subtag" id="dynasty-tag">第 1 代 · 太祖朝</div>
             </div>
             <div class="hud-side" style="justify-content: flex-end;" onclick="event.stopPropagation()">
                 <div class="hud-box">
@@ -281,9 +347,10 @@
             </div>
         </div>
 
+        <!-- 6. 朝堂主舞台 -->
         <div class="court-meeting-container">
             <div class="emperor-side">
-                <div class="emperor-requirement-box" onclick="event.stopPropagation()">
+                <div class="emperor-requirement-box" id="emperor-box" onclick="event.stopPropagation()">
                     <div class="emperor-portrait"></div> 
                     <div class="req-title" id="req-title">正在審閱奏摺...</div>
                     <div class="req-text" id="req-text">載入中...</div>
@@ -310,8 +377,20 @@
         </div>
     </div>
 
+    <!-- 🌟 預留外部劇本掛載點（日後補上 data.js 會自動讀取並覆蓋預設資料） -->
+    <script src="data.js"></script>
+
     <script>
-        const DATA_EVENTS = [
+        /* =====================================================================
+           預設內建資料庫（當 data.js 尚未建立時自動啟用，確保隨時可正常遊玩）
+           ===================================================================== */
+        const DEFAULT_OFFICIALS = {
+            civil: { role: "內閣首輔", name: "張居正", bgUrl: "images/card_advisor_avatar_civil.png" },
+            military: { role: "大將軍", name: "岳飛", bgUrl: "images/card_advisor_avatar_military.png" },
+            censor: { role: "諫議大夫", name: "魏徵", bgUrl: "images/card_advisor_avatar_censor.png" }
+        };
+
+        const DEFAULT_REGULAR_EVENTS = [
             {
                 title: "⚔️ 天下初定 · 兵權分配與大軍編制",
                 desc: "天下初定，百萬主力重兵仍握在開國功臣手中。如何收攏地方兵權引發朝堂明爭暗鬥，名臣各執一詞，請點擊大臣查閱奏摺並裁決。",
@@ -341,18 +420,82 @@
             }
         ];
 
-        const officials = {
-            civil: { role: "內閣首輔", name: "張居正", bgUrl: "images/card_advisor_avatar_civil.png" },
-            military: { role: "大將軍", name: "岳飛", bgUrl: "images/card_advisor_avatar_military.png" },
-            censor: { role: "諫議大夫", name: "魏徵", bgUrl: "images/card_advisor_avatar_censor.png" }
-        };
+        const DEFAULT_CRISIS_EVENTS = [
+            {
+                isCrisis: true,
+                triggerType: "defense_low",
+                title: "⚠️ 緊急軍情 · 北境胡騎大舉南侵",
+                desc: "【特大危機】北方遊牧大軍趁我朝邊防空虛，連破三座關隘，前鋒已逼近京畿！朝野震動，請陛下立刻決斷禦敵之策！",
+                options: [
+                    { type: "military", quote: "【大將軍 岳飛 奏】：臣願親率背嵬軍精銳星夜馳援，死戰不退！請陛下盡發武庫軍械，背水一戰以挫敵鋒！", effects: { politics: 5, economy: -20, popularity: 10, defense: 20, culture: 0 }, summary: "大將軍親赴前線血戰，終於將胡騎逐出塞外，保住京師安危！但連日大戰耗盡國庫儲備。" },
+                    { type: "civil", quote: "【內閣首輔 張居正 奏】：敵軍銳氣正盛，硬拚恐傷國本。不如堅壁清野，並遣使送去歲幣與茶葉絲綢暫緩兵鋒，爭取三年休養生息！", effects: { politics: -10, economy: -15, popularity: -15, defense: 10, culture: -10 }, summary: "朝廷遣使議和，胡騎得利退兵。雖暫時免去戰火塗炭，但朝野上下恥於割肉飼虎，民心與朝廷威望受挫。" },
+                    { type: "censor", quote: "【諫議大夫 魏徵 奏】：天子守國門，君王死社稷！請陛下頒布《罪己詔》激勵天下忠義之士，號召各地義軍勤王護駕！", effects: { politics: 15, economy: -5, popularity: 20, defense: 10, culture: 15 }, summary: "聖旨頒布天下，萬民感念天子氣節，各地義軍紛紛勤王，竟合力擊退外敵，大華士氣空前高漲！" }
+                ]
+            },
+            {
+                isCrisis: true,
+                triggerType: "disaster",
+                title: "🌊 特大天災 · 黃河決堤千里澤國",
+                desc: "【特大危機】連月暴雨導致黃河下游全線決堤，百萬頃良田化為澤國，瘟疫隱現，災民哭聲震天！",
+                options: [
+                    { type: "civil", quote: "【內閣首輔 張居正 奏】：即刻開內帑撥銀百萬兩，命工部晝夜搶修堤壩，並於各地設粥棚施藥，嚴防大疫蔓延！", effects: { politics: 10, economy: -25, popularity: 25, defense: -5, culture: 5 }, summary: "朝廷傾盡國庫全力賑災，堤壩合龍、疫病受控，百萬災民得以活命，天下歸心！" },
+                    { type: "military", quote: "【大將軍 岳飛 奏】：災區已出現暴民搶糧！臣請派駐軍實行軍法管制，就地築堤並嚴懲趁火打劫之徒，以保地方安穩！", effects: { politics: 5, economy: -10, popularity: -10, defense: 10, culture: -5 }, summary: "大軍進駐迅速平息了災區動亂，秩序得以維持，但嚴苛軍法也讓部分災民心生怨懟。" },
+                    { type: "censor", quote: "【諫議大夫 魏徵 奏】：天降災異乃警示朝政！請陛下減膳撤樂、大赦天下，並罷黜貪腐的治河官員以謝天下百姓！", effects: { politics: 20, economy: -5, popularity: 15, defense: 0, culture: 10 }, summary: "天子下詔減膳並嚴辦貪官，朝廷清流拍手稱快，民間怨氣大減，天災逐漸平息。" }
+                ]
+            }
+        ];
 
+        const DEFAULT_ERA_NAMES = ["大華", "永熙", "天啟", "貞觀", "開元", "洪武", "永樂", "景泰", "弘治", "嘉靖"];
+
+        const DEFAULT_HEIRS = [
+            {
+                id: "eldest",
+                title: "👑 皇長子 · 仁厚守成之君",
+                desc: "自幼受太傅與文官集團教導，性情溫良、深諳儒家仁政之道，深受天下士子與百姓愛戴。",
+                perkText: "【繼位變化】政治 +10、民心 +10、國防 -10\n【專屬天賦 · 仁政愛民】所有正面決策的「民心」與「文化」收益額外 +3",
+                initBonus: { politics: 10, economy: 0, popularity: 10, defense: -10, culture: 0 },
+                passiveBonus: { politics: 0, economy: 0, popularity: 3, defense: 0, culture: 3 }
+            },
+            {
+                id: "second",
+                title: "⚔️ 皇次子 · 尚武開拓之君",
+                desc: "常年隨大將軍駐守邊關，精通騎射兵法，性格果決剛毅，在軍中享有極高威望。",
+                perkText: "【繼位變化】國防 +15、經濟 +5、文化 -10\n【專屬天賦 · 天威浩蕩】所有軍事與國防相關的正面收益額外 +4",
+                initBonus: { politics: 0, economy: 5, popularity: 0, defense: 15, culture: -10 },
+                passiveBonus: { politics: 0, economy: 0, popularity: 0, defense: 4, culture: 0 }
+            },
+            {
+                id: "third",
+                title: "📜 皇三子 · 變法革新之君",
+                desc: "敏銳務實、不拘一格，主張整頓吏治與興修水利商貿，是清流與改革派寄予厚望的英主。",
+                perkText: "【繼位變化】經濟 +15、文化 +10、政治 -10\n【專屬天賦 · 富國強兵】所有正面決策的「經濟」與「政治」收益額外 +3",
+                initBonus: { politics: -10, economy: 15, popularity: 0, defense: 0, culture: 10 },
+                passiveBonus: { politics: 3, economy: 3, popularity: 0, defense: 0, culture: 0 }
+            }
+        ];
+
+        /* 優先讀取外部 data.js 的資料，若無則使用上方內建預設資料 */
+        const GAME_OFFICIALS = (typeof CUSTOM_OFFICIALS !== "undefined") ? CUSTOM_OFFICIALS : DEFAULT_OFFICIALS;
+        const GAME_EVENTS = (typeof CUSTOM_EVENTS !== "undefined") ? CUSTOM_EVENTS : DEFAULT_REGULAR_EVENTS;
+        const GAME_CRISIS = (typeof CUSTOM_CRISIS_EVENTS !== "undefined") ? CUSTOM_CRISIS_EVENTS : DEFAULT_CRISIS_EVENTS;
+        const GAME_ERAS = (typeof CUSTOM_ERA_NAMES !== "undefined") ? CUSTOM_ERA_NAMES : DEFAULT_ERA_NAMES;
+        const GAME_HEIRS = (typeof CUSTOM_HEIRS !== "undefined") ? CUSTOM_HEIRS : DEFAULT_HEIRS;
+
+        /* =====================================================================
+           遊戲核心狀態變數
+           ===================================================================== */
         let stats = { politics: 50, economy: 50, popularity: 50, defense: 50, culture: 50 };
-        let round = 1; 
+        let gameMode = "20years"; // "20years" 或 "infinite"
+        let round = 1;            // 當前皇帝在位年數 (1 ~ 20)
+        let totalYears = 1;       // 皇朝累計總國祚年數
+        let generation = 1;       // 第幾代皇帝
+        let currentHeirPassive = { politics: 0, economy: 0, popularity: 0, defense: 0, culture: 0 };
+        
         let selectedEffect = null; 
         let selectedSummary = ""; 
         let currentOfficerName = "";
         let usedEvents = [];
+        let usedCrisis = [];
 
         window.onload = function() {
             let fill = document.getElementById("load-fill"); 
@@ -373,15 +516,31 @@
             }, 100);
         };
 
-        function startGame() {
+        function openModeSelect() {
             document.getElementById("loading-screen").style.display = "none";
+            document.getElementById("mode-select-modal").classList.add("show");
+        }
+
+        function startGameWithMode(mode) {
+            gameMode = mode;
+            document.getElementById("mode-select-modal").classList.remove("show");
             renderScenario();
         }
 
-        function getImperialYear(r) { return r === 1 ? "大華元年" : `大華${r}年`; }
+        function getEraName() {
+            return GAME_ERAS[(generation - 1) % GAME_ERAS.length] || `大華${generation}世`;
+        }
+
+        function getImperialYear(r) { 
+            const era = getEraName();
+            return r === 1 ? `${era}元年` : `${era}${r}年`; 
+        }
 
         function updateHUD() {
             document.getElementById("round-indicator").innerText = getImperialYear(round);
+            const genLabel = generation === 1 ? "第 1 代 · 太祖朝" : `第 ${generation} 代 · 國祚 ${totalYears} 年`;
+            document.getElementById("dynasty-tag").innerText = genLabel;
+
             ["politics", "economy", "popularity", "defense", "culture"].forEach(s => {
                 stats[s] = Math.min(100, Math.max(0, stats[s]));
                 document.getElementById(`v-${s}`).innerText = stats[s];
@@ -400,16 +559,88 @@
             document.querySelectorAll('.advisor-slot').forEach(c => c.classList.remove('selected'));
         }
 
+        /* =====================================================================
+           20 回合 / 無限傳承與覆滅結局判定
+           ===================================================================== */
         function checkGameStatus() {
-            if (stats.politics <= 0) return triggerEnding("💀 權臣篡位 · 天命崩解", "政治清明歸零。朝堂權臣發動政變，黃袍加身，社稷易主。");
-            if (stats.economy <= 0) return triggerEnding("💀 國庫空虛 · 流寇破城", "經濟生產歸零。財政徹底破產，百官流散，流寇攻破京師宣政殿。");
-            if (stats.popularity <= 0) return triggerEnding("💥 眾叛親離 · 萬民揭竿", "民心歸零！天下百姓忍無可忍，各地揭竿而起，起義軍攻陷皇城，大華江山覆滅。");
-            if (stats.defense <= 0) return triggerEnding("💀 神州淪陷 · 靖康之恥", "國防軍武歸零。外敵鐵騎長驅直入，天子蒙塵，江山易幟。");
+            const dynastyInfo = gameMode === "infinite" ? `（皇朝歷經 ${generation} 代、國祚共 ${totalYears} 年）` : "";
+
+            if (stats.politics <= 0) return triggerEnding("💀 權臣篡位 · 天命崩解", `政治清明歸零。朝堂權臣發動政變，黃袍加身，社稷易主${dynastyInfo}。`);
+            if (stats.economy <= 0) return triggerEnding("💀 國庫空虛 · 流寇破城", `經濟生產歸零。財政徹底破產，百官流散，流寇攻破京師宣政殿${dynastyInfo}。`);
+            if (stats.popularity <= 0) return triggerEnding("💥 眾叛親離 · 萬民揭竿", `民心歸零！天下百姓忍無可忍，各地揭竿而起，起義軍攻陷皇城，江山覆滅${dynastyInfo}。`);
+            if (stats.defense <= 0) return triggerEnding("💀 神州淪陷 · 靖康之恥", `國防軍武歸零。外敵鐵騎長驅直入，天子蒙塵，江山易幟${dynastyInfo}。`);
             
             let total = stats.politics + stats.economy + stats.popularity + stats.defense + stats.culture;
-            if (total >= 420) return triggerEnding("🏆 萬世明君 · 天朝上國", `萬歲！四海臣服，萬民愛戴！帝國總國力達（${total}），開創了千古未有之大華盛世，永垂青史！`);
-            if (round > 6) return triggerEnding("👑 乾坤底定 · 一代君王", `天子在位多年，安邦定國。最終總國力達（${total}）。雖未臻至神話般的天朝，亦無愧為一代勤政愛民之主。`);
+
+            // 史詩模式（20 年任期制）
+            if (gameMode === "20years" && round > 20) {
+                if (total >= 440) {
+                    return triggerEnding("🏆 萬世明君 · 千古一帝", `萬歲！太祖親政二十載，四海臣服、萬民愛戴！帝國總國力高達（${total}），開創了千古未有之盛世，永垂青史！`);
+                } else if (total >= 320) {
+                    return triggerEnding("👑 乾坤底定 · 一代英主", `天子在位二十載，安邦定國、政通人和。最終總國力達（${total}），無愧為一代勤政愛民之明君。`);
+                } else {
+                    return triggerEnding("📜 守成之君 · 功過參半", `天子在位二十載，雖無覆滅之禍，然朝政尚有隱憂。最終總國力達（${total}），靜待後世子孫圖強。`);
+                }
+            }
+
+            // 無限模式（每在位滿 20 年，觸發太廟立儲傳位大典）
+            if (gameMode === "infinite" && round > 20) {
+                openHeirSelection();
+                return true;
+            }
+
             return false;
+        }
+
+        /* =====================================================================
+           無限模式專屬：太廟立儲傳位大典
+           ===================================================================== */
+        function openHeirSelection() {
+            const modal = document.getElementById("heir-select-modal");
+            const grid = document.getElementById("heir-choices-grid");
+            const prevEra = getEraName();
+            const nextEra = GAME_ERAS[generation % GAME_ERAS.length] || `大華${generation + 1}世`;
+
+            document.getElementById("heir-modal-title").innerText = `🏛️ ${prevEra}二十年 · 太廟傳位大典`;
+            document.getElementById("heir-modal-sub").innerText = `先帝親政二十載功德圓滿，即將禪位傳承大統（下任年號：【${nextEra}】）。新君將繼承先帝七成國力基業，請欽定儲君：`;
+            
+            grid.innerHTML = "";
+            GAME_HEIRS.forEach(heir => {
+                const card = document.createElement("div");
+                card.className = "choice-box";
+                card.innerHTML = `
+                    <div>
+                        <div class="choice-title">${heir.title}</div>
+                        <div class="choice-desc">${heir.desc}</div>
+                    </div>
+                    <div class="choice-perk" style="white-space: pre-line;">${heir.perkText}</div>
+                `;
+                card.onclick = function() {
+                    selectHeirAndAscend(heir);
+                };
+                grid.appendChild(card);
+            });
+
+            modal.classList.add("show");
+        }
+
+        function selectHeirAndAscend(heir) {
+            document.getElementById("heir-select-modal").classList.remove("show");
+            
+            // 繼承先帝 70% 國力基業（向 50 適度回歸），並加上新君繼位初始加成
+            ["politics", "economy", "popularity", "defense", "culture"].forEach(s => {
+                let inherited = Math.round(50 + (stats[s] - 50) * 0.7);
+                stats[s] = Math.min(100, Math.max(10, inherited + (heir.initBonus[s] || 0)));
+            });
+
+            currentHeirPassive = heir.passiveBonus || { politics: 0, economy: 0, popularity: 0, defense: 0, culture: 0 };
+            generation++;
+            round = 1;
+
+            const logBox = document.getElementById("chronicle-log");
+            logBox.innerText += `\n\n==============================\n👑 【新皇登基 · ${getEraName()}元年】\n先帝禪位，欽定「${heir.title}」繼承大統！\n==============================`;
+
+            renderScenario();
         }
 
         function triggerEnding(title, content) {
@@ -424,18 +655,54 @@
             return true;
         }
 
+        /* =====================================================================
+           事件抽取系統（包含常規事件 + 突發天災與外族入侵）
+           ===================================================================== */
+        function pickNextEvent() {
+            // 1. 優先檢查數值低谷觸發的緊急危機（例如國防 < 25 觸發外族入侵）
+            if (stats.defense < 25 && GAME_CRISIS.length > 0 && Math.random() < 0.65) {
+                const defCrisis = GAME_CRISIS.find(c => c.triggerType === "defense_low");
+                if (defCrisis) return defCrisis;
+            }
+
+            // 2. 每逢第 5、10、15、20 年，或 25% 隨機機率觸發突發危機事件
+            const isCrisisTurn = (round > 1 && round % 5 === 0) || (round > 2 && Math.random() < 0.25);
+            if (isCrisisTurn && GAME_CRISIS.length > 0) {
+                if (usedCrisis.length === GAME_CRISIS.length) usedCrisis = [];
+                let availCrisis = GAME_CRISIS.filter((_, idx) => !usedCrisis.includes(idx));
+                let rIdx = Math.floor(Math.random() * availCrisis.length);
+                let realIdx = GAME_CRISIS.indexOf(availCrisis[rIdx]);
+                usedCrisis.push(realIdx);
+                return GAME_CRISIS[realIdx];
+            }
+
+            // 3. 抽取常規朝政事件
+            if (usedEvents.length === GAME_EVENTS.length) usedEvents = [];
+            let availableEvents = GAME_EVENTS.filter((_, idx) => !usedEvents.includes(idx));
+            let randomIdx = Math.floor(Math.random() * availableEvents.length);
+            let realEventIdx = GAME_EVENTS.indexOf(availableEvents[randomIdx]);
+            usedEvents.push(realEventIdx);
+            return GAME_EVENTS[realEventIdx];
+        }
+
         function renderScenario() {
             updateHUD();
             if (checkGameStatus()) return;
 
-            if(usedEvents.length === DATA_EVENTS.length) usedEvents = [];
-            let availableEvents = DATA_EVENTS.filter((_, idx) => !usedEvents.includes(idx));
-            let randomIdx = Math.floor(Math.random() * availableEvents.length);
-            let realEventIdx = DATA_EVENTS.indexOf(availableEvents[randomIdx]);
-            usedEvents.push(realEventIdx);
+            let current = pickNextEvent();
+            const reqBox = document.getElementById("emperor-box");
+            const reqTitle = document.getElementById("req-title");
 
-            let current = DATA_EVENTS[realEventIdx];
-            document.getElementById("req-title").innerText = current.title;
+            // 突發事件視覺切換
+            if (current.isCrisis) {
+                reqBox.classList.add("crisis-alert");
+                reqTitle.classList.add("crisis-title");
+            } else {
+                reqBox.classList.remove("crisis-alert");
+                reqTitle.classList.remove("crisis-title");
+            }
+
+            reqTitle.innerText = current.title;
             document.getElementById("req-text").innerText = current.desc;
 
             const floor = document.getElementById("advisors-floor");
@@ -443,8 +710,7 @@
             const popup = document.getElementById("scroll-popup");
 
             current.options.forEach(item => {
-                const config = officials[item.type];
-                if (!config) return;
+                const config = GAME_OFFICIALS[item.type] || { role: "朝廷重臣", name: "大臣", bgUrl: "images/card_advisor_avatar_civil.png" };
 
                 const slot = document.createElement("div");
                 slot.className = "advisor-slot";
@@ -467,7 +733,17 @@
                     popup.style.display = "flex";
                     popup.classList.add("show");
 
-                    selectedEffect = item.effects;
+                    // 計算最終效果（包含無限模式皇子天賦加成）
+                    let finalEffects = {};
+                    Object.keys(item.effects).forEach(k => {
+                        let baseVal = item.effects[k];
+                        if (baseVal > 0 && currentHeirPassive[k]) {
+                            baseVal += currentHeirPassive[k];
+                        }
+                        finalEffects[k] = baseVal;
+                    });
+
+                    selectedEffect = finalEffects;
                     selectedSummary = item.summary;
                     currentOfficerName = config.name;
 
@@ -529,6 +805,7 @@
             closeProposal();
             
             round++;
+            totalYears++;
             selectedEffect = null;
             renderScenario();
         }
